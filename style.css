@@ -1,11 +1,4 @@
-/* ============================================================
-   1. SHARED BASE
-   Colour/font variables, reset, buttons, shared keyframes, reduced-motion switch
-   HTML: whole page
-   ============================================================ */
-
 :root {
-    /* Core 5-Color Wood & Linen Palette */
     --ink: #3D2923;
     --brown: #654032;
     --mid: #B2835A;
@@ -15,7 +8,6 @@
     --sand: #D6B89A;
     --light: #F6EEE3;
 
-    /* Transparent Tints Derived Strictly from --ink & --cream */
     --ink-line: rgba(61, 41, 35, .22);
     --ink-shade: rgba(61, 41, 35, .75);
     --ink-veil: rgba(61, 41, 35, .88);
@@ -24,7 +16,6 @@
     --cream-line: rgba(246, 238, 227, .5);
     --sheen: linear-gradient(120deg, transparent 20%, rgba(246, 238, 227, .28) 50%, transparent 80%);
 
-    /* Typography, Spacing & Accessibility */
     --serif: "Cormorant Garamond", Georgia, serif;
     --sans: "Jost", Arial, sans-serif;
     --pad: clamp(20px, 6vw, 80px);
@@ -83,7 +74,6 @@ label[for] {
     cursor: pointer;
 }
 
-/* Flush landing beneath the fixed header for every section */
 section[id] {
     scroll-margin-top: var(--header-h);
     position: relative;
@@ -108,7 +98,6 @@ h3 {
     margin-bottom: 6px;
 }
 
-/* ---------- PLACEHOLDERS ---------- */
 .ph {
     display: flex;
     align-items: center;
@@ -162,7 +151,6 @@ img.ph-fill {
     object-fit: cover;
 }
 
-/* ---------- BUTTONS WITH SLIDING FILL WIPE ---------- */
 .link-btn,
 .solid-btn,
 .story-button,
@@ -230,16 +218,12 @@ img.ph-fill {
     transform: translateY(1px);
 }
 
-/* Responsive: tablets & phones (max-width 860px) */
 @media (max-width: 860px) {
     :root {
         --header-h: 72px;
     }
 }
 
-/* =====================================================
-   CINEMATIC SCROLL-DRIVEN & ENTRANCE ANIMATIONS (ZERO JS)
-   ===================================================== */
 @keyframes modal-rise {
     from {
         opacity: 0;
@@ -313,13 +297,6 @@ img.ph-fill {
     }
 }
 
-/* ============================================================
-   2. HEADER + MENU
-   Fixed top bar, logo, desktop menu, mobile menu button
-   HTML: <header class="site-header">
-   ============================================================ */
-
-/* ---------- HEADER / TOP BAR + SCROLL PROGRESS BAR ---------- */
 .site-header {
     position: fixed;
     inset: 0 0 auto 0;
@@ -335,7 +312,6 @@ img.ph-fill {
     box-shadow: 0 4px 20px var(--ink-line);
 }
 
-/* Live pure-CSS scroll progress bar along bottom of header */
 .site-header::after {
     content: "";
     position: absolute;
@@ -420,7 +396,6 @@ img.ph-fill {
     outline-offset: 3px;
 }
 
-/* Responsive: tablets & phones (max-width 860px) */
 @media (max-width: 860px) {
     .site-header {
         height: auto;
@@ -473,7 +448,6 @@ img.ph-fill {
     }
 }
 
-/* Responsive: small phones (max-width 480px) */
 @media (max-width: 480px) {
     .logo {
         width: 150px;
@@ -494,7 +468,6 @@ img.ph-fill {
 
 @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
-        /* Top reading progress bar */
         .site-header::after {
             animation: scroll-progress linear both;
             animation-timeline: scroll(root);
@@ -502,13 +475,6 @@ img.ph-fill {
     }
 }
 
-/* ============================================================
-   3. HERO BANNER
-   Big top picture with title and button
-   HTML: <section class="hero" id="home">
-   ============================================================ */
-
-/* ---------- HERO WITH KEN BURNS & PARALLAX DEPTH ---------- */
 .hero {
     position: relative;
     width: 100%;
@@ -597,12 +563,10 @@ img.ph-fill {
     outline: var(--focus-ring-dark);
 }
 
-/* Balanced line breaks (headings) */
 .hero h1 {
     text-wrap: balance;
 }
 
-/* Balanced line breaks (paragraphs) */
 .hero p {
     text-wrap: pretty;
 }
@@ -647,7 +611,6 @@ img.ph-fill {
 
 @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
-        /* Hero background drifts smoothly with scroll */
         .hero>img {
             animation: hero-parallax linear both;
             animation-timeline: scroll(root);
@@ -656,13 +619,7 @@ img.ph-fill {
     }
 }
 
-/* ============================================================
-   4. STATEMENT + "READ OUR STORY" POPUP
-   Statement text, Read Our Story button, popup frame (open/close, header)
-   HTML: <section class="statement">
-   ============================================================ */
 
-/* ---------- STATEMENT & STORY DIALOG ---------- */
 .statement {
     width: 100%;
     min-height: calc(100svh - var(--header-h));
@@ -789,7 +746,6 @@ img.ph-fill {
     min-height: var(--btn-min);
 }
 
-/* Balanced line breaks (headings) */
 .statement p {
     text-wrap: balance;
 }
@@ -805,15 +761,7 @@ img.ph-fill {
     }
 }
 
-/* ============================================================
-   4b. STORY POPUP CONTENT
-   Pages inside the popup: intro, photos, steps, values, call to action, branches
-   HTML: <div class="story-page"> inside the statement section
-   ============================================================ */
 
-/* =====================================================
-   OUR STORY PAGE (editorial layout, HTML + CSS only)
-   ===================================================== */
 .story-page {
     background: var(--cream);
     color: var(--ink);
@@ -824,7 +772,6 @@ img.ph-fill {
     padding-block: clamp(64px, 10vh, 120px);
 }
 
-/* ---------- Typography ---------- */
 .story-page p {
     font-family: var(--sans);
     font-size: clamp(17px, 1.4vw, 20px);
@@ -865,7 +812,6 @@ img.ph-fill {
     margin: 0 0 10px;
 }
 
-/* ---------- Framed photos (same look as the rest of the site) ---------- */
 .story-page img {
     display: block;
     border: 2px solid var(--ink);
@@ -888,7 +834,6 @@ img.ph-fill {
     color: var(--brown);
 }
 
-/* ---------- 1. Intro ---------- */
 .story-page .story-intro {
     text-align: center;
     padding-top: clamp(80px, 13vh, 150px);
@@ -905,7 +850,6 @@ img.ph-fill {
     margin-inline: auto;
 }
 
-/* ---------- 2. Two photos ---------- */
 .story-page .story-duo {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -922,7 +866,6 @@ img.ph-fill {
     object-fit: cover;
 }
 
-/* ---------- 3 & 4. Text + photo sections ---------- */
 .story-page .story-split {
     display: grid;
     grid-template-columns: 1fr 1.05fr;
@@ -976,7 +919,6 @@ img.ph-fill {
     line-height: 1.6;
 }
 
-/* ---------- 5. Values ---------- */
 .story-page .story-values {
     background: var(--linen);
     text-align: center;
@@ -1031,7 +973,6 @@ img.ph-fill {
     color: var(--mid);
 }
 
-/* ---------- 6. Call to action ---------- */
 .story-page .story-cta {
     background: var(--ink);
     color: var(--light);
@@ -1087,7 +1028,6 @@ img.ph-fill {
 
 @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-        /* ---------- Scroll reveal inside the story page ---------- */
         .story-page .story-intro > *,
         .story-page .story-duo figure,
         .story-page .story-split-text,
@@ -1108,9 +1048,7 @@ img.ph-fill {
     }
 }
 
-/* Responsive: tablets & phones (max-width 860px) */
 @media (max-width: 860px) {
-    /* ---------- Story page: mobile ---------- */
     .story-page .story-split,
     .story-page .story-split.reverse {
         grid-template-columns: 1fr;
@@ -1135,17 +1073,12 @@ img.ph-fill {
     }
 }
 
-/* =====================================================
-   BRANCHES INSIDE THE "READ OUR STORY" POPUP
-   Same faded-branch look as the furniture section.
-   Each story section gets one, alternating sides.
-   ===================================================== */
+
 .story-page > section {
     position: relative;
     overflow: hidden;
 }
 
-/* keep text and photos above the branches */
 .story-page > section > * {
     position: relative;
     z-index: 1;
@@ -1165,7 +1098,6 @@ img.ph-fill {
     filter: blur(.6px) saturate(.9);
 }
 
-/* 1. Intro: hanging vine, top-right, fades left and down */
 .story-page .story-intro::before {
     top: 0;
     right: 0;
@@ -1184,7 +1116,6 @@ img.ph-fill {
     mask-composite: intersect;
 }
 
-/* 3. Our Craft (text left, photo right): mossy branch from the left */
 .story-page .story-band::before {
     top: 0;
     left: 0;
@@ -1203,7 +1134,6 @@ img.ph-fill {
     mask-composite: intersect;
 }
 
-/* 4. Built to Be Lived In (photo left, text right): leafy tree from the right */
 .story-page .story-split.reverse::before {
     top: 0;
     right: 0;
@@ -1222,7 +1152,6 @@ img.ph-fill {
     mask-composite: intersect;
 }
 
-/* 5. Principles: hanging vine mirrored to the top-left */
 .story-page .story-values::before {
     top: 0;
     left: 0;
@@ -1243,7 +1172,6 @@ img.ph-fill {
     mask-composite: intersect;
 }
 
-/* 6. Call to action (dark): climbing vine, bottom-right, kept subtle */
 .story-page .story-cta::before {
     bottom: 0;
     right: 0;
@@ -1262,7 +1190,6 @@ img.ph-fill {
     mask-composite: intersect;
 }
 
-/* gentle breeze (off for reduced-motion users) */
 @keyframes vine-sway-mirror {
     from { transform: scaleX(-1) rotate(-.8deg); }
     to   { transform: scaleX(-1) rotate(.8deg); }
@@ -1294,9 +1221,7 @@ img.ph-fill {
     }
 }
 
-/* Responsive: tablets & phones (max-width 860px) */
 @media (max-width: 860px) {
-    /* smaller and fainter on phones so text stays readable */
     .story-page .story-intro::before,
     .story-page .story-band::before,
     .story-page .story-values::before {
@@ -1312,17 +1237,14 @@ img.ph-fill {
     }
 }
 
-/* =====================================================
-   OWNER PHOTO AT THE TOP OF THE STORY POPUP
-   First screen (before scrolling): owner photo + intro text.
-   ===================================================== */
+
 .story-page .story-owner {
     display: grid;
     grid-template-columns: .85fr 1.15fr;
     gap: clamp(28px, 6vw, 90px);
     align-items: center;
     text-align: left;
-    min-height: calc(100svh - 72px);   /* 72px = sticky story header */
+    min-height: calc(100svh - 72px);   
     padding-block: clamp(32px, 6vh, 72px);
 }
 
@@ -1333,7 +1255,7 @@ img.ph-fill {
 .story-page .story-owner-photo img {
     width: 100%;
     aspect-ratio: 4 / 5;
-    max-height: calc(100svh - 72px - 150px);  /* always fits on the first screen */
+    max-height: calc(100svh - 72px - 150px);  
     object-fit: cover;
     object-position: center top;
     margin-inline: auto;
@@ -1353,12 +1275,10 @@ img.ph-fill {
     margin-inline: 0;
 }
 
-/* keep the branch soft so the heading stays easy to read */
 .story-page .story-owner::before {
     opacity: .26;
 }
 
-/* Responsive: tablets & phones (max-width 860px) */
 @media (max-width: 860px) {
     .story-page .story-owner {
         grid-template-columns: 1fr;
@@ -1372,13 +1292,7 @@ img.ph-fill {
     }
 }
 
-/* ============================================================
-   5. FURNITURE ROWS
-   5 alternating furniture rows + faded branch pictures
-   HTML: <section class="collection" id="collection">
-   ============================================================ */
 
-/* ---------- COLLECTION / FURNITURE ---------- */
 .collection {
     width: 100%;
     padding: clamp(48px, 6vh, 80px) var(--pad);
@@ -1443,10 +1357,7 @@ img.ph-fill {
     font-size: 19px;
 }
 
-/* =====================================================
-   HANGING VINE BRANCH (top-right of the furniture section)
-   Fades out toward the left and the bottom.
-   ===================================================== */
+
 .collection::before {
     content: "";
     position: absolute;
@@ -1460,7 +1371,6 @@ img.ph-fill {
     pointer-events: none;
     z-index: 0;
 
-    /* the fading effect: solid at the top-right, dissolving left and down */
     -webkit-mask-image:
         linear-gradient(to left, #000 25%, transparent 100%),
         linear-gradient(to bottom, #000 45%, transparent 100%);
@@ -1471,13 +1381,11 @@ img.ph-fill {
     mask-composite: intersect;
 }
 
-/* keep photos and text above the branch */
 .collection > * {
     position: relative;
     z-index: 1;
 }
 
-/* gentle breeze (off for reduced-motion users) */
 @keyframes vine-sway {
     from { transform: rotate(-.8deg); }
     to   { transform: rotate(.8deg); }
@@ -1490,7 +1398,6 @@ img.ph-fill {
     }
 }
 
-/* Responsive: tablets & phones (max-width 860px) */
 @media (max-width: 860px) {
     .collection::before {
         width: 85vw;
@@ -1498,11 +1405,7 @@ img.ph-fill {
     }
 }
 
-/* =====================================================
-   MOSSY BRANCH behind Dining Tables and Sala Sets
-   (the two .feature.reverse blocks: text left, photo right,
-   so the branch hangs from the left edge and fades rightward)
-   ===================================================== */
+
 .feature {
     position: relative;
 }
@@ -1530,7 +1433,6 @@ img.ph-fill {
     mask-composite: intersect;
 }
 
-/* keep photos and text above the branch */
 .feature > * {
     position: relative;
     z-index: 1;
@@ -1548,7 +1450,6 @@ img.ph-fill {
     }
 }
 
-/* Responsive: tablets & phones (max-width 860px) */
 @media (max-width: 860px) {
     .feature.reverse::before {
         width: 85vw;
@@ -1556,11 +1457,7 @@ img.ph-fill {
     }
 }
 
-/* =====================================================
-   LEAFY TREE BRANCH behind Chairs and Seating
-   (3rd furniture block: photo left, text right, so the tree
-   comes in from the right edge and fades toward the left)
-   ===================================================== */
+
 .collection .feature:nth-child(3)::before {
     content: "";
     position: absolute;
@@ -1596,7 +1493,6 @@ img.ph-fill {
     }
 }
 
-/* Responsive: tablets & phones (max-width 860px) */
 @media (max-width: 860px) {
     .collection .feature:nth-child(3)::before {
         height: auto;
@@ -1605,12 +1501,7 @@ img.ph-fill {
     }
 }
 
-/* =====================================================
-   CLIMBING VINE behind Cabinets
-   (5th and last furniture block: photo left, text right.
-   The vine climbs the right edge from the bottom corner and
-   fades toward the left and the top.)
-   ===================================================== */
+
 .collection .feature:nth-child(5)::before {
     content: "";
     position: absolute;
@@ -1646,7 +1537,6 @@ img.ph-fill {
     }
 }
 
-/* Responsive: tablets & phones (max-width 860px) */
 @media (max-width: 860px) {
     .collection .feature:nth-child(5)::before {
         height: auto;
@@ -1655,7 +1545,6 @@ img.ph-fill {
     }
 }
 
-/* Framed image: border & shadow */
 .feature > img,
 .feature-photos img {
     border: 2px solid var(--ink);
@@ -1668,7 +1557,6 @@ img.ph-fill {
         box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Framed image: hover */
 .feature > img:hover,
 .feature-photos img:hover {
     transform: translateY(-6px) scale(1.015);
@@ -1677,17 +1565,14 @@ img.ph-fill {
     filter: none;
 }
 
-/* Balanced line breaks (headings) */
 .feature-text h2 {
     text-wrap: balance;
 }
 
-/* Balanced line breaks (paragraphs) */
 .feature-text p {
     text-wrap: pretty;
 }
 
-/* Responsive: tablets & phones (max-width 860px) */
 @media (max-width: 860px) {
     .feature,
     .feature.reverse {
@@ -1728,13 +1613,7 @@ img.ph-fill {
     }
 }
 
-/* ============================================================
-   6. SERVICES
-   "Beyond New Furniture" cards
-   HTML: <section class="services" id="services">
-   ============================================================ */
 
-/* ---------- SERVICES (FITS FULL VIEWPORT WHEN NAVIGATED) ---------- */
 .services {
     width: 100%;
     min-height: calc(100svh - var(--header-h));
@@ -1817,17 +1696,14 @@ img.ph-fill {
     transform: translateY(-3px);
 }
 
-/* Balanced line breaks (headings) */
 .services h2 {
     text-wrap: balance;
 }
 
-/* Balanced line breaks (paragraphs) */
 .services-grid p {
     text-wrap: pretty;
 }
 
-/* Responsive: tablets & phones (max-width 860px) */
 @media (max-width: 860px) {
     .services-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1838,7 +1714,6 @@ img.ph-fill {
     }
 }
 
-/* Responsive: small phones (max-width 480px) */
 @media (max-width: 480px) {
     .services-grid {
         grid-template-columns: 1fr;
@@ -1868,11 +1743,6 @@ img.ph-fill {
     }
 }
 
-/* ============================================================
-   7. PROCESS STEPS
-   "From Your Idea to Your Home" 4 steps
-   HTML: <section class="process">
-   ============================================================ */
 
 .process-list li::after {
     content: "";
@@ -1884,7 +1754,6 @@ img.ph-fill {
     pointer-events: none;
 }
 
-/* ---------- PROCESS (FITS FULL VIEWPORT WHEN NAVIGATED) ---------- */
 .process {
     width: 100%;
     min-height: calc(100svh - var(--header-h));
@@ -1965,17 +1834,14 @@ img.ph-fill {
     transform: translateY(-3px);
 }
 
-/* Balanced line breaks (headings) */
 .process h2 {
     text-wrap: balance;
 }
 
-/* Balanced line breaks (paragraphs) */
 .process-list p {
     text-wrap: pretty;
 }
 
-/* Responsive: tablets & phones (max-width 860px) */
 @media (max-width: 860px) {
     .process-list {
         grid-template-columns: repeat(2, 1fr);
@@ -1986,7 +1852,6 @@ img.ph-fill {
     }
 }
 
-/* Responsive: small phones (max-width 480px) */
 @media (max-width: 480px) {
     .process-list {
         grid-template-columns: 1fr;
@@ -2016,13 +1881,7 @@ img.ph-fill {
     }
 }
 
-/* ============================================================
-   8. CATALOG
-   Catalog cards, full-screen drawers, filter + sort buttons, product grid, image viewer
-   HTML: <section class="catalogs" id="catalogs">
-   ============================================================ */
 
-/* ---------- CATALOGS (FITS FULL VIEWPORT WHEN NAVIGATED) ---------- */
 .catalogs {
     width: 100%;
     min-height: calc(100svh - var(--header-h));
@@ -2107,7 +1966,6 @@ img.ph-fill {
     margin-bottom: 10px;
 }
 
-/* ---------- SUB-COLLECTION DRAWERS ---------- */
 .subs {
     position: relative;
 }
@@ -2285,7 +2143,6 @@ img.ph-fill {
     margin: 0;
 }
 
-/* ---------- ACTIVE FILTER / SORT PILLS ---------- */
 #beds-f-all:checked~.sub-body .filters label[for="beds-f-all"],
 #beds-f-double:checked~.sub-body .filters label[for="beds-f-double"],
 #beds-f-single:checked~.sub-body .filters label[for="beds-f-single"],
@@ -2323,7 +2180,6 @@ img.ph-fill {
     border-color: var(--ink);
 }
 
-/* ---------- OPEN A COLLECTION ---------- */
 #cat-beds:checked~.subs .sub-beds,
 #cat-dining:checked~.subs .sub-dining,
 #cat-seating:checked~.subs .sub-seating,
@@ -2332,7 +2188,6 @@ img.ph-fill {
     display: block;
 }
 
-/* ---------- FILTERS & SORTING ---------- */
 #beds-f-all:checked~.sub-body .design {
     display: flex;
 }
@@ -2461,7 +2316,6 @@ img.ph-fill {
     order: var(--new);
 }
 
-/* ---------- IMAGE VIEWER ---------- */
 .sub-viewer,
 .viewer-item {
     display: none;
@@ -2682,7 +2536,6 @@ img.ph-fill {
     transform: scale(1.08);
 }
 
-/* Framed image: border & shadow */
 .catalog-card img.cover,
 .design-img img,
 .viewer-figure img {
@@ -2700,7 +2553,6 @@ img.ph-fill {
     border-color: var(--sand);
 }
 
-/* Framed image: hover */
 .catalog-card:hover img.cover,
 .design-open:hover .design-img img {
     transform: translateY(-6px) scale(1.015);
@@ -2715,7 +2567,6 @@ img.ph-fill {
     box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
 }
 
-/* ---------- ACCESSIBLE FOCUS RINGS ---------- */
 #cat-beds:focus-visible~.catalog-grid label[for="cat-beds"],
 #cat-dining:focus-visible~.catalog-grid label[for="cat-dining"],
 #cat-seating:focus-visible~.catalog-grid label[for="cat-seating"],
@@ -2788,17 +2639,14 @@ img.ph-fill {
     outline-offset: 4px;
 }
 
-/* Balanced line breaks (headings) */
 .catalogs-head h2 {
     text-wrap: balance;
 }
 
-/* Balanced line breaks (paragraphs) */
 .catalogs-head p {
     text-wrap: pretty;
 }
 
-/* Responsive: tablets & phones (max-width 860px) */
 @media (max-width: 860px) {
     .catalog-grid,
     .design-grid {
@@ -2837,7 +2685,6 @@ img.ph-fill {
     }
 }
 
-/* Responsive: small phones (max-width 480px) */
 @media (max-width: 480px) {
     .design-grid {
         grid-template-columns: 1fr;
@@ -2871,13 +2718,7 @@ img.ph-fill {
     }
 }
 
-/* ============================================================
-   9. VISIT US + MAP
-   Shop info, photo, Google map
-   HTML: <section class="visit" id="visit">
-   ============================================================ */
 
-/* ---------- VISIT (FITS FULL VIEWPORT + INTERACTIVE MAP) ---------- */
 .visit {
     width: 100%;
     min-height: calc(100svh - var(--header-h));
@@ -2991,7 +2832,6 @@ img.ph-fill {
     box-shadow: 0 16px 32px var(--ink-line);
 }
 
-/* Framed image: border & shadow */
 .visit-photo img {
     border: 2px solid var(--ink);
     border-radius: 6px;
@@ -3003,7 +2843,6 @@ img.ph-fill {
         box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Framed image: hover */
 .visit-photo img:hover {
     transform: translateY(-6px) scale(1.015);
     border-color: var(--mid);
@@ -3011,17 +2850,14 @@ img.ph-fill {
     filter: none;
 }
 
-/* Balanced line breaks (headings) */
 .visit-info h2 {
     text-wrap: balance;
 }
 
-/* Balanced line breaks (paragraphs) */
 .visit-lead {
     text-wrap: pretty;
 }
 
-/* Responsive: tablets & phones (max-width 860px) */
 @media (max-width: 860px) {
     .visit {
         min-height: auto;
@@ -3054,18 +2890,12 @@ img.ph-fill {
     }
 }
 
-/* ============================================================
-   10. FOOTER
-   Bottom footer
-   HTML: <footer class="footer">
-   ============================================================ */
 
 .footer a:focus-visible {
     outline: var(--focus-ring-dark);
     outline-offset: 3px;
 }
 
-/* ---------- FOOTER ---------- */
 .footer {
     width: 100%;
     background: var(--ink);
@@ -3096,7 +2926,6 @@ img.ph-fill {
     color: var(--rose);
 }
 
-/* Responsive: tablets & phones (max-width 860px) */
 @media (max-width: 860px) {
     .footer-inner {
         grid-template-columns: 1fr;
