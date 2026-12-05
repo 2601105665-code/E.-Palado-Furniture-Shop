@@ -1,0 +1,3104 @@
+/* ============================================================
+   1. SHARED BASE
+   Colour/font variables, reset, buttons, shared keyframes, reduced-motion switch
+   HTML: whole page
+   ============================================================ */
+
+:root {
+    /* Core 5-Color Wood & Linen Palette */
+    --ink: #3D2923;
+    --brown: #654032;
+    --mid: #B2835A;
+    --rose: #B2835A;
+    --cream: #F6EEE3;
+    --linen: #D6B89A;
+    --sand: #D6B89A;
+    --light: #F6EEE3;
+
+    /* Transparent Tints Derived Strictly from --ink & --cream */
+    --ink-line: rgba(61, 41, 35, .22);
+    --ink-shade: rgba(61, 41, 35, .75);
+    --ink-veil: rgba(61, 41, 35, .88);
+    --cream-glass: rgba(246, 238, 227, .12);
+    --cream-tint: rgba(246, 238, 227, .35);
+    --cream-line: rgba(246, 238, 227, .5);
+    --sheen: linear-gradient(120deg, transparent 20%, rgba(246, 238, 227, .28) 50%, transparent 80%);
+
+    /* Typography, Spacing & Accessibility */
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Jost", Arial, sans-serif;
+    --pad: clamp(20px, 6vw, 80px);
+    --header-h: 86px;
+    --btn-min: 48px;
+    --btn-hover: var(--brown);
+    --focus-ring: 3px solid var(--ink);
+    --focus-ring-dark: 3px solid var(--cream);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 1.75;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: clip;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+label:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 3px;
+}
+
+label[for] {
+    cursor: pointer;
+}
+
+/* Flush landing beneath the fixed header for every section */
+section[id] {
+    scroll-margin-top: var(--header-h);
+    position: relative;
+    overflow: clip;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+h2 {
+    font-size: clamp(36px, 4.6vw, 58px);
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+/* ---------- PLACEHOLDERS ---------- */
+.ph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sand);
+    color: var(--mid);
+    font-size: 14px;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.ph::before,
+.ph::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top right, transparent calc(50% - 1px), var(--ink-line), transparent calc(50% + 1px));
+}
+
+.ph::after {
+    background: linear-gradient(to bottom right, transparent calc(50% - 1px), var(--ink-line), transparent calc(50% + 1px));
+}
+
+.ph span {
+    position: relative;
+    z-index: 1;
+    background: var(--cream);
+    padding: 4px 12px;
+}
+
+.ph-hero {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.ph-tall {
+    aspect-ratio: 4 / 5;
+}
+
+.ph-wide {
+    aspect-ratio: 16 / 10;
+    margin-top: 24px;
+}
+
+img.ph-fill {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+/* ---------- BUTTONS WITH SLIDING FILL WIPE ---------- */
+.link-btn,
+.solid-btn,
+.story-button,
+.story-done,
+.catalog-card .link-btn {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--btn-min);
+    padding: 12px 28px;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--light);
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: .04em;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: color .3s ease, border-color .3s ease, transform .2s ease, box-shadow .3s ease;
+}
+
+.link-btn::before,
+.solid-btn::before,
+.story-button::before,
+.story-done::before,
+.catalog-card .link-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--btn-hover);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+
+.link-btn:hover::before,
+.solid-btn:hover::before,
+.story-button:hover::before,
+.story-done:hover::before,
+.catalog-card:hover .link-btn::before {
+    transform: scaleX(1);
+}
+
+.link-btn:hover,
+.solid-btn:hover,
+.story-button:hover,
+.story-done:hover,
+.catalog-card:hover .link-btn {
+    border-color: var(--btn-hover);
+    color: var(--light);
+    box-shadow: 0 8px 20px var(--ink-line);
+}
+
+.link-btn:active,
+.solid-btn:active,
+.story-button:active,
+.story-done:active {
+    transform: translateY(1px);
+}
+
+/* Responsive: tablets & phones (max-width 860px) */
+@media (max-width: 860px) {
+    :root {
+        --header-h: 72px;
+    }
+}
+
+/* =====================================================
+   CINEMATIC SCROLL-DRIVEN & ENTRANCE ANIMATIONS (ZERO JS)
+   ===================================================== */
+@keyframes modal-rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes reveal-up {
+    from {
+        opacity: 0;
+        transform: translateY(90px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes reveal-left {
+    from {
+        opacity: 0;
+        transform: translateX(-85px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes reveal-right {
+    from {
+        opacity: 0;
+        transform: translateX(85px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes reveal-curtain {
+    from {
+        opacity: 0;
+        clip-path: inset(22% 0 0 0);
+        transform: translateY(60px) scale(1.12);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ============================================================
+   2. HEADER + MENU
+   Fixed top bar, logo, desktop menu, mobile menu button
+   HTML: <header class="site-header">
+   ============================================================ */
+
+/* ---------- HEADER / TOP BAR + SCROLL PROGRESS BAR ---------- */
+.site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    height: var(--header-h);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 var(--pad);
+    color: var(--light);
+    background: var(--brown);
+    border-bottom: 2px solid var(--ink-line);
+    box-shadow: 0 4px 20px var(--ink-line);
+}
+
+/* Live pure-CSS scroll progress bar along bottom of header */
+.site-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--sand), var(--mid), var(--cream));
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+.logo {
+    width: 240px;
+    height: 110px;
+    margin: -12px 0;
+    overflow: hidden;
+    display: block;
+    transition: transform .3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.03);
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    border: 0;
+}
+
+.menu ul {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.menu a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 4px;
+    transition: background .25s ease, color .25s ease, transform .2s ease;
+}
+
+.menu a:hover {
+    background: var(--light);
+    color: var(--ink);
+    transform: translateY(-1px);
+}
+
+.menu a:focus-visible {
+    outline: var(--focus-ring-dark);
+    outline-offset: 3px;
+}
+
+.menu-toggle {
+    display: inline-block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.menu-button {
+    display: none;
+    min-width: var(--btn-min);
+    min-height: var(--btn-min);
+    justify-content: center;
+}
+
+.menu-toggle:focus-visible+.menu-button {
+    outline: var(--focus-ring-dark);
+    outline-offset: 3px;
+}
+
+/* Responsive: tablets & phones (max-width 860px) */
+@media (max-width: 860px) {
+    .site-header {
+        height: auto;
+        min-height: var(--header-h);
+        flex-wrap: wrap;
+        padding: 0 var(--pad);
+    }
+
+    .logo {
+        width: 180px;
+        height: 84px;
+        margin: -8px 0;
+    }
+
+    .menu-button {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 11px;
+        cursor: pointer;
+        background: var(--ink);
+        border-radius: 8px;
+    }
+
+    .menu-button span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--light);
+    }
+
+    .menu {
+        display: none;
+        flex-basis: 100%;
+        background: var(--ink);
+        border-radius: 10px;
+        margin: 0 0 10px;
+    }
+
+    .menu-toggle:checked~.menu {
+        display: block;
+    }
+
+    .menu ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px 20px;
+        text-shadow: none;
+    }
+}
+
+/* Responsive: small phones (max-width 480px) */
+@media (max-width: 480px) {
+    .logo {
+        width: 150px;
+        height: 70px;
+        margin: -6px 0;
+    }
+}
+
+@keyframes scroll-progress {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+        /* Top reading progress bar */
+        .site-header::after {
+            animation: scroll-progress linear both;
+            animation-timeline: scroll(root);
+        }
+    }
+}
+
+/* ============================================================
+   3. HERO BANNER
+   Big top picture with title and button
+   HTML: <section class="hero" id="home">
+   ============================================================ */
+
+/* ---------- HERO WITH KEN BURNS & PARALLAX DEPTH ---------- */
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    color: var(--light);
+    padding: calc(var(--header-h) + 24px) var(--pad) 10vh;
+    overflow: hidden;
+}
+
+.hero>img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    background: transparent;
+    transform-origin: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        to top,
+        rgba(61, 41, 35, 0.88) 0%,
+        rgba(61, 41, 35, 0.58) 45%,
+        rgba(61, 41, 35, 0.18) 100%
+    );
+    pointer-events: none;
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    text-align: left;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 74px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: var(--light);
+    margin-bottom: 18px;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+.hero h1 .hl {
+    color: var(--cream);
+    background: rgba(101, 64, 50, 0.65);
+    padding: 0 10px 4px;
+    border-radius: 4px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+.hero p {
+    font-size: 22px;
+    color: var(--cream);
+    margin-bottom: 36px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.hero .link-btn {
+    background: var(--light);
+    border-color: var(--light);
+    color: var(--ink);
+}
+
+.hero .link-btn::before {
+    background: var(--sand);
+}
+
+.hero .link-btn:hover {
+    border-color: var(--sand);
+    color: var(--ink);
+}
+
+.hero .link-btn:focus-visible {
+    outline: var(--focus-ring-dark);
+}
+
+/* Balanced line breaks (headings) */
+.hero h1 {
+    text-wrap: balance;
+}
+
+/* Balanced line breaks (paragraphs) */
+.hero p {
+    text-wrap: pretty;
+}
+
+@keyframes hero-zoom {
+    from {
+        transform: scale(1.1);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes hero-parallax {
+    from {
+        transform: translateY(0) scale(1);
+    }
+
+    to {
+        transform: translateY(16vh) scale(1.14);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero>img {
+        animation: hero-zoom 2.2s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .hero-text h1 {
+        animation: reveal-up 1s cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .hero-text p {
+        animation: reveal-up 1s cubic-bezier(.22, 1, .36, 1) .18s both;
+    }
+
+    .hero-text .link-btn {
+        animation: reveal-up 1s cubic-bezier(.22, 1, .36, 1) .34s both;
+    }
+}
+
+@supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+        /* Hero background drifts smoothly with scroll */
+        .hero>img {
+            animation: hero-parallax linear both;
+            animation-timeline: scroll(root);
+            animation-range: 0vh 100vh;
+        }
+    }
+}
+
+/* ============================================================
+   4. STATEMENT + "READ OUR STORY" POPUP
+   Statement text, Read Our Story button, popup frame (open/close, header)
+   HTML: <section class="statement">
+   ============================================================ */
+
+/* ---------- STATEMENT & STORY DIALOG ---------- */
+.statement {
+    width: 100%;
+    min-height: calc(100svh - var(--header-h));
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: clamp(48px, 7vh, 96px) var(--pad);
+    background-color: var(--cream);
+    background-image: linear-gradient(rgba(246, 238, 227, .88), rgba(246, 238, 227, .88)), url('assets/bg-statement.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.statement p {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4.4vw, 56px);
+    line-height: 1.3;
+    max-width: 24ch;
+    margin: 0 auto;
+}
+
+.story-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.story-button {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: var(--ink);
+}
+
+.story-button:hover {
+    border-color: var(--btn-hover);
+    color: var(--light);
+}
+
+.story-toggle:focus-visible+.story-button {
+    outline: var(--focus-ring);
+    outline-offset: 3px;
+}
+
+.story-backdrop,
+.story-dialog {
+    display: none;
+}
+
+.story-toggle:checked~.story-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: var(--ink-shade);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+}
+
+.story-toggle:checked~.story-dialog {
+    display: block;
+    position: fixed;
+    z-index: 2001;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    text-align: left;
+    animation: modal-rise .4s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.story-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 72px;
+    padding: 0 var(--pad);
+    background: var(--brown);
+    color: var(--light);
+    border-bottom: 2px solid var(--ink-line);
+    box-shadow: 0 4px 20px var(--ink-line);
+}
+
+.story-brand {
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.4vw, 30px);
+    letter-spacing: .04em;
+    color: var(--light);
+}
+
+.story-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--btn-min);
+    min-height: var(--btn-min);
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--light);
+    transition: transform .25s ease, background .25s ease, border-color .25s ease;
+}
+
+.story-close:hover {
+    background: var(--cream-glass);
+    border-color: var(--light);
+    color: var(--light);
+    transform: rotate(90deg);
+}
+
+.story-toggle:checked~.story-dialog .story-done {
+    min-height: var(--btn-min);
+}
+
+/* Balanced line breaks (headings) */
+.statement p {
+    text-wrap: balance;
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .statement p,
+        .statement .story-button {
+            animation: reveal-up ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 24%;
+        }
+    }
+}
+
+/* ============================================================
+   4b. STORY POPUP CONTENT
+   Pages inside the popup: intro, photos, steps, values, call to action, branches
+   HTML: <div class="story-page"> inside the statement section
+   ============================================================ */
+
+/* =====================================================
+   OUR STORY PAGE (editorial layout, HTML + CSS only)
+   ===================================================== */
+.story-page {
+    background: var(--cream);
+    color: var(--ink);
+}
+
+.story-page > section {
+    padding-inline: max(var(--pad), calc((100% - 1180px) / 2));
+    padding-block: clamp(64px, 10vh, 120px);
+}
+
+/* ---------- Typography ---------- */
+.story-page p {
+    font-family: var(--sans);
+    font-size: clamp(17px, 1.4vw, 20px);
+    line-height: 1.8;
+    max-width: none;
+    margin: 0 0 18px;
+    text-wrap: pretty;
+}
+
+.story-page p:last-child {
+    margin-bottom: 0;
+}
+
+.story-eyebrow {
+    display: block;
+    margin-bottom: 18px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--mid);
+}
+
+.story-page h2 {
+    font-size: clamp(38px, 5.2vw, 70px);
+    line-height: 1.08;
+    margin: 0 0 24px;
+    text-wrap: balance;
+}
+
+.story-page h2 em {
+    font-style: italic;
+    color: var(--brown);
+}
+
+.story-page h3 {
+    font-size: clamp(24px, 2.2vw, 30px);
+    margin: 0 0 10px;
+}
+
+/* ---------- Framed photos (same look as the rest of the site) ---------- */
+.story-page img {
+    display: block;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    box-shadow: 0 10px 24px rgba(61, 41, 35, .16);
+    transition: transform .4s cubic-bezier(.22, 1, .36, 1), border-color .3s ease, box-shadow .4s cubic-bezier(.22, 1, .36, 1);
+}
+
+.story-page .story-duo img:hover,
+.story-page .story-split-media img:hover {
+    transform: translateY(-6px) scale(1.015);
+    border-color: var(--mid);
+    box-shadow: 0 20px 38px rgba(61, 41, 35, .28);
+}
+
+.story-page figcaption {
+    margin-top: 14px;
+    font-size: 15px;
+    letter-spacing: .04em;
+    color: var(--brown);
+}
+
+/* ---------- 1. Intro ---------- */
+.story-page .story-intro {
+    text-align: center;
+    padding-top: clamp(80px, 13vh, 150px);
+    padding-bottom: clamp(36px, 5vh, 64px);
+}
+
+.story-page .story-intro h2 {
+    max-width: 17ch;
+    margin-inline: auto;
+}
+
+.story-page .story-intro p {
+    max-width: 58ch;
+    margin-inline: auto;
+}
+
+/* ---------- 2. Two photos ---------- */
+.story-page .story-duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(16px, 3vw, 40px);
+}
+
+.story-page .story-duo figure {
+    margin: 0;
+}
+
+.story-page .story-duo img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+/* ---------- 3 & 4. Text + photo sections ---------- */
+.story-page .story-split {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: clamp(28px, 6vw, 90px);
+    align-items: center;
+}
+
+.story-page .story-split.reverse {
+    grid-template-columns: 1.05fr 1fr;
+}
+
+.story-page .story-split.reverse .story-split-media {
+    order: -1;
+}
+
+.story-page .story-band {
+    background: var(--linen);
+}
+
+.story-page .story-split-media img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 72vh;
+    object-fit: cover;
+}
+
+.story-steps {
+    margin-top: 28px;
+    border-top: 1px solid var(--ink-line);
+}
+
+.story-steps li {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 12px;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--ink-line);
+}
+
+.story-steps b {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--brown);
+}
+
+.story-steps span {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* ---------- 5. Values ---------- */
+.story-page .story-values {
+    background: var(--linen);
+    text-align: center;
+}
+
+.story-page .story-values h2 {
+    max-width: 18ch;
+    margin-inline: auto;
+}
+
+.story-values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 2.5vw, 36px);
+    margin-top: clamp(32px, 5vh, 56px);
+    text-align: left;
+}
+
+.value-card {
+    overflow: hidden;
+    background: var(--cream);
+    border: 2px solid var(--ink-line);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px var(--ink-line);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.story-page .value-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.story-page .value-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(61, 41, 35, .25);
+}
+
+.value-body {
+    padding: 24px 26px 30px;
+}
+
+.value-no {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--serif);
+    font-size: 20px;
+    letter-spacing: .12em;
+    color: var(--mid);
+}
+
+/* ---------- 6. Call to action ---------- */
+.story-page .story-cta {
+    background: var(--ink);
+    color: var(--light);
+    text-align: center;
+}
+
+.story-page .story-cta .story-eyebrow {
+    color: var(--sand);
+}
+
+.story-page .story-cta h2 em {
+    color: var(--sand);
+}
+
+.story-page .story-cta p {
+    max-width: 48ch;
+    margin-inline: auto;
+    margin-bottom: 32px;
+}
+
+.story-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+}
+
+.story-page .story-cta .link-btn {
+    background: var(--light);
+    border-color: var(--light);
+    color: var(--ink);
+}
+
+.story-page .story-cta .link-btn::before {
+    background: var(--sand);
+}
+
+.story-page .story-cta .link-btn:hover {
+    border-color: var(--sand);
+    color: var(--ink);
+}
+
+.story-page .story-cta .story-done {
+    background: transparent;
+    border-color: var(--light);
+    color: var(--light);
+}
+
+.story-page .story-cta .story-done:hover {
+    border-color: var(--light);
+    color: var(--light);
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        /* ---------- Scroll reveal inside the story page ---------- */
+        .story-page .story-intro > *,
+        .story-page .story-duo figure,
+        .story-page .story-split-text,
+        .story-page .value-card,
+        .story-page .story-values > .story-eyebrow,
+        .story-page .story-values > h2,
+        .story-page .story-cta > * {
+            animation: reveal-up ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 65%;
+        }
+
+        .story-page .story-split-media {
+            animation: reveal-curtain ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 65%;
+        }
+    }
+}
+
+/* Responsive: tablets & phones (max-width 860px) */
+@media (max-width: 860px) {
+    /* ---------- Story page: mobile ---------- */
+    .story-page .story-split,
+    .story-page .story-split.reverse {
+        grid-template-columns: 1fr;
+    }
+
+    .story-page .story-split.reverse .story-split-media {
+        order: 0;
+    }
+
+    .story-values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-page .story-split-media img {
+        max-height: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .story-page .story-duo {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   BRANCHES INSIDE THE "READ OUR STORY" POPUP
+   Same faded-branch look as the furniture section.
+   Each story section gets one, alternating sides.
+   ===================================================== */
+.story-page > section {
+    position: relative;
+    overflow: hidden;
+}
+
+/* keep text and photos above the branches */
+.story-page > section > * {
+    position: relative;
+    z-index: 1;
+}
+
+.story-page .story-intro::before,
+.story-page .story-band::before,
+.story-page .story-split.reverse::before,
+.story-page .story-values::before,
+.story-page .story-cta::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    background-repeat: no-repeat;
+    background-size: contain;
+    filter: blur(.6px) saturate(.9);
+}
+
+/* 1. Intro: hanging vine, top-right, fades left and down */
+.story-page .story-intro::before {
+    top: 0;
+    right: 0;
+    width: min(560px, 48vw);
+    aspect-ratio: 736 / 618;
+    background-image: url("assets/vine-branch.png");
+    background-position: right top;
+    opacity: .34;
+    -webkit-mask-image:
+        linear-gradient(to left, #000 25%, transparent 100%),
+        linear-gradient(to bottom, #000 45%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to left, #000 25%, transparent 100%),
+        linear-gradient(to bottom, #000 45%, transparent 100%);
+    mask-composite: intersect;
+}
+
+/* 3. Our Craft (text left, photo right): mossy branch from the left */
+.story-page .story-band::before {
+    top: 0;
+    left: 0;
+    width: min(560px, 48vw);
+    aspect-ratio: 762 / 640;
+    background-image: url("assets/vine-branch-2.png");
+    background-position: left top;
+    opacity: .30;
+    -webkit-mask-image:
+        linear-gradient(to right, #000 25%, transparent 100%),
+        linear-gradient(to bottom, #000 45%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, #000 25%, transparent 100%),
+        linear-gradient(to bottom, #000 45%, transparent 100%);
+    mask-composite: intersect;
+}
+
+/* 4. Built to Be Lived In (photo left, text right): leafy tree from the right */
+.story-page .story-split.reverse::before {
+    top: 0;
+    right: 0;
+    height: 100%;
+    aspect-ratio: 372 / 556;
+    background-image: url("assets/tree-branch.png");
+    background-position: right top;
+    opacity: .36;
+    -webkit-mask-image:
+        linear-gradient(to left, #000 30%, transparent 100%),
+        linear-gradient(to bottom, #000 55%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to left, #000 30%, transparent 100%),
+        linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-composite: intersect;
+}
+
+/* 5. Principles: hanging vine mirrored to the top-left */
+.story-page .story-values::before {
+    top: 0;
+    left: 0;
+    width: min(520px, 44vw);
+    aspect-ratio: 736 / 618;
+    background-image: url("assets/vine-branch.png");
+    background-position: right top;
+    opacity: .30;
+    transform: scaleX(-1);
+    transform-origin: center;
+    -webkit-mask-image:
+        linear-gradient(to left, #000 25%, transparent 100%),
+        linear-gradient(to bottom, #000 45%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to left, #000 25%, transparent 100%),
+        linear-gradient(to bottom, #000 45%, transparent 100%);
+    mask-composite: intersect;
+}
+
+/* 6. Call to action (dark): climbing vine, bottom-right, kept subtle */
+.story-page .story-cta::before {
+    bottom: 0;
+    right: 0;
+    height: 100%;
+    aspect-ratio: 514 / 663;
+    background-image: url("assets/cabinet-vine.png");
+    background-position: right bottom;
+    opacity: .26;
+    -webkit-mask-image:
+        linear-gradient(to left, #000 30%, transparent 100%),
+        linear-gradient(to top, #000 55%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to left, #000 30%, transparent 100%),
+        linear-gradient(to top, #000 55%, transparent 100%);
+    mask-composite: intersect;
+}
+
+/* gentle breeze (off for reduced-motion users) */
+@keyframes vine-sway-mirror {
+    from { transform: scaleX(-1) rotate(-.8deg); }
+    to   { transform: scaleX(-1) rotate(.8deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .story-page .story-intro::before {
+        transform-origin: top right;
+        animation: vine-sway 8s ease-in-out infinite alternate;
+    }
+
+    .story-page .story-band::before {
+        transform-origin: top left;
+        animation: vine-sway-left 9s ease-in-out infinite alternate;
+    }
+
+    .story-page .story-split.reverse::before {
+        transform-origin: top right;
+        animation: tree-sway 10s ease-in-out infinite alternate;
+    }
+
+    .story-page .story-values::before {
+        animation: vine-sway-mirror 9s ease-in-out infinite alternate;
+    }
+
+    .story-page .story-cta::before {
+        transform-origin: bottom right;
+        animation: vine-sway-bottom 9s ease-in-out infinite alternate;
+    }
+}
+
+/* Responsive: tablets & phones (max-width 860px) */
+@media (max-width: 860px) {
+    /* smaller and fainter on phones so text stays readable */
+    .story-page .story-intro::before,
+    .story-page .story-band::before,
+    .story-page .story-values::before {
+        width: 80vw;
+        opacity: .2;
+    }
+
+    .story-page .story-split.reverse::before,
+    .story-page .story-cta::before {
+        height: auto;
+        width: 60vw;
+        opacity: .18;
+    }
+}
+
+/* =====================================================
+   OWNER PHOTO AT THE TOP OF THE STORY POPUP
+   First screen (before scrolling): owner photo + intro text.
+   ===================================================== */
+.story-page .story-owner {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: clamp(28px, 6vw, 90px);
+    align-items: center;
+    text-align: left;
+    min-height: calc(100svh - 72px);   /* 72px = sticky story header */
+    padding-block: clamp(32px, 6vh, 72px);
+}
+
+.story-page .story-owner-photo {
+    margin: 0;
+}
+
+.story-page .story-owner-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: calc(100svh - 72px - 150px);  /* always fits on the first screen */
+    object-fit: cover;
+    object-position: center top;
+    margin-inline: auto;
+}
+
+.story-page .story-owner-photo figcaption {
+    text-align: center;
+}
+
+.story-page .story-owner h2 {
+    max-width: none;
+    margin-inline: 0;
+}
+
+.story-page .story-owner p {
+    max-width: 52ch;
+    margin-inline: 0;
+}
+
+/* keep the branch soft so the heading stays easy to read */
+.story-page .story-owner::before {
+    opacity: .26;
+}
+
+/* Responsive: tablets & phones (max-width 860px) */
+@media (max-width: 860px) {
+    .story-page .story-owner {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: clamp(28px, 5vh, 48px);
+    }
+
+    .story-page .story-owner-photo img {
+        max-height: 56vh;
+        max-width: 420px;
+    }
+}
+
+/* ============================================================
+   5. FURNITURE ROWS
+   5 alternating furniture rows + faded branch pictures
+   HTML: <section class="collection" id="collection">
+   ============================================================ */
+
+/* ---------- COLLECTION / FURNITURE ---------- */
+.collection {
+    width: 100%;
+    padding: clamp(48px, 6vh, 80px) var(--pad);
+    display: grid;
+    gap: clamp(64px, 9vh, 110px);
+    background-color: var(--cream);
+    background-image: linear-gradient(rgba(246, 238, 227, .92), rgba(246, 238, 227, .92)), url('assets/bg-collection.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.feature {
+    min-height: calc(100svh - var(--header-h) - 64px);
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+}
+
+.feature.reverse {
+    grid-template-columns: 1fr 1.15fr;
+}
+
+.feature.reverse> :first-child {
+    order: 2;
+}
+
+.feature-photos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.feature-photos .ph-tall {
+    aspect-ratio: 4 / 5;
+}
+
+.feature>img,
+.feature-photos img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 68vh;
+    height: auto;
+    justify-self: center;
+    background: transparent;
+}
+
+.feature-text {
+    max-width: 48ch;
+}
+
+.feature-text h2 {
+    font-size: clamp(38px, 4.8vw, 62px);
+    margin-bottom: 16px;
+}
+
+.feature-text p {
+    margin-bottom: 24px;
+    font-size: 19px;
+}
+
+/* =====================================================
+   HANGING VINE BRANCH (top-right of the furniture section)
+   Fades out toward the left and the bottom.
+   ===================================================== */
+.collection::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(760px, 62vw);
+    aspect-ratio: 736 / 618;
+    background: url("assets/vine-branch.png") no-repeat right top / contain;
+    opacity: .38;
+    filter: blur(.6px) saturate(.85);
+    pointer-events: none;
+    z-index: 0;
+
+    /* the fading effect: solid at the top-right, dissolving left and down */
+    -webkit-mask-image:
+        linear-gradient(to left, #000 25%, transparent 100%),
+        linear-gradient(to bottom, #000 45%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to left, #000 25%, transparent 100%),
+        linear-gradient(to bottom, #000 45%, transparent 100%);
+    mask-composite: intersect;
+}
+
+/* keep photos and text above the branch */
+.collection > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* gentle breeze (off for reduced-motion users) */
+@keyframes vine-sway {
+    from { transform: rotate(-.8deg); }
+    to   { transform: rotate(.8deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .collection::before {
+        transform-origin: top right;
+        animation: vine-sway 8s ease-in-out infinite alternate;
+    }
+}
+
+/* Responsive: tablets & phones (max-width 860px) */
+@media (max-width: 860px) {
+    .collection::before {
+        width: 85vw;
+        opacity: .22;
+    }
+}
+
+/* =====================================================
+   MOSSY BRANCH behind Dining Tables and Sala Sets
+   (the two .feature.reverse blocks: text left, photo right,
+   so the branch hangs from the left edge and fades rightward)
+   ===================================================== */
+.feature {
+    position: relative;
+}
+
+.feature.reverse::before {
+    content: "";
+    position: absolute;
+    top: -2%;
+    left: calc(-1 * var(--pad));
+    width: min(680px, 58vw);
+    aspect-ratio: 762 / 640;
+    background: url("assets/vine-branch-2.png") no-repeat left top / contain;
+    opacity: .34;
+    filter: blur(.6px) saturate(.85);
+    pointer-events: none;
+    z-index: 0;
+
+    -webkit-mask-image:
+        linear-gradient(to right, #000 25%, transparent 100%),
+        linear-gradient(to bottom, #000 45%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, #000 25%, transparent 100%),
+        linear-gradient(to bottom, #000 45%, transparent 100%);
+    mask-composite: intersect;
+}
+
+/* keep photos and text above the branch */
+.feature > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes vine-sway-left {
+    from { transform: rotate(.8deg); }
+    to   { transform: rotate(-.8deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .feature.reverse::before {
+        transform-origin: top left;
+        animation: vine-sway-left 9s ease-in-out infinite alternate;
+    }
+}
+
+/* Responsive: tablets & phones (max-width 860px) */
+@media (max-width: 860px) {
+    .feature.reverse::before {
+        width: 85vw;
+        opacity: .2;
+    }
+}
+
+/* =====================================================
+   LEAFY TREE BRANCH behind Chairs and Seating
+   (3rd furniture block: photo left, text right, so the tree
+   comes in from the right edge and fades toward the left)
+   ===================================================== */
+.collection .feature:nth-child(3)::before {
+    content: "";
+    position: absolute;
+    top: -3%;
+    right: calc(-1 * var(--pad));
+    height: 106%;
+    aspect-ratio: 372 / 556;
+    background: url("assets/tree-branch.png") no-repeat right top / contain;
+    opacity: .40;
+    filter: blur(.8px) saturate(.9);
+    pointer-events: none;
+    z-index: 0;
+
+    -webkit-mask-image:
+        linear-gradient(to left, #000 30%, transparent 100%),
+        linear-gradient(to bottom, #000 55%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to left, #000 30%, transparent 100%),
+        linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-composite: intersect;
+}
+
+@keyframes tree-sway {
+    from { transform: rotate(-.7deg); }
+    to   { transform: rotate(.7deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .collection .feature:nth-child(3)::before {
+        transform-origin: top right;
+        animation: tree-sway 10s ease-in-out infinite alternate;
+    }
+}
+
+/* Responsive: tablets & phones (max-width 860px) */
+@media (max-width: 860px) {
+    .collection .feature:nth-child(3)::before {
+        height: auto;
+        width: 62vw;
+        opacity: .22;
+    }
+}
+
+/* =====================================================
+   CLIMBING VINE behind Cabinets
+   (5th and last furniture block: photo left, text right.
+   The vine climbs the right edge from the bottom corner and
+   fades toward the left and the top.)
+   ===================================================== */
+.collection .feature:nth-child(5)::before {
+    content: "";
+    position: absolute;
+    bottom: -4%;
+    right: calc(-1 * var(--pad));
+    height: 104%;
+    aspect-ratio: 514 / 663;
+    background: url("assets/cabinet-vine.png") no-repeat right bottom / contain;
+    opacity: .40;
+    filter: blur(.6px) saturate(.9);
+    pointer-events: none;
+    z-index: 0;
+
+    -webkit-mask-image:
+        linear-gradient(to left, #000 30%, transparent 100%),
+        linear-gradient(to top, #000 55%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to left, #000 30%, transparent 100%),
+        linear-gradient(to top, #000 55%, transparent 100%);
+    mask-composite: intersect;
+}
+
+@keyframes vine-sway-bottom {
+    from { transform: rotate(.6deg); }
+    to   { transform: rotate(-.6deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .collection .feature:nth-child(5)::before {
+        transform-origin: bottom right;
+        animation: vine-sway-bottom 9s ease-in-out infinite alternate;
+    }
+}
+
+/* Responsive: tablets & phones (max-width 860px) */
+@media (max-width: 860px) {
+    .collection .feature:nth-child(5)::before {
+        height: auto;
+        width: 62vw;
+        opacity: .22;
+    }
+}
+
+/* Framed image: border & shadow */
+.feature > img,
+.feature-photos img {
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    box-shadow: 0 10px 24px rgba(61, 41, 35, 0.16);
+    filter: none;
+    transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Framed image: hover */
+.feature > img:hover,
+.feature-photos img:hover {
+    transform: translateY(-6px) scale(1.015);
+    border-color: var(--mid);
+    box-shadow: 0 20px 38px rgba(61, 41, 35, 0.28);
+    filter: none;
+}
+
+/* Balanced line breaks (headings) */
+.feature-text h2 {
+    text-wrap: balance;
+}
+
+/* Balanced line breaks (paragraphs) */
+.feature-text p {
+    text-wrap: pretty;
+}
+
+/* Responsive: tablets & phones (max-width 860px) */
+@media (max-width: 860px) {
+    .feature,
+    .feature.reverse {
+        min-height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .feature>img,
+    .feature-photos img {
+        max-height: none;
+    }
+
+    .feature.reverse> :first-child {
+        order: 0;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .feature:not(.reverse) .feature-text {
+            animation: reveal-right ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 70%;
+        }
+
+        .feature.reverse .feature-text {
+            animation: reveal-left ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 70%;
+        }
+
+        .feature>img,
+        .feature-photos img {
+            animation: reveal-curtain ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 70%;
+        }
+    }
+}
+
+/* ============================================================
+   6. SERVICES
+   "Beyond New Furniture" cards
+   HTML: <section class="services" id="services">
+   ============================================================ */
+
+/* ---------- SERVICES (FITS FULL VIEWPORT WHEN NAVIGATED) ---------- */
+.services {
+    width: 100%;
+    min-height: calc(100svh - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(48px, 6vh, 80px) var(--pad);
+    background-color: var(--linen);
+    background-image: linear-gradient(rgba(214, 184, 154, .92), rgba(214, 184, 154, .92)), url('assets/bg-services.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: var(--ink);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(20px, 2.5vw, 40px);
+    margin-top: clamp(24px, 4vh, 44px);
+    perspective: 1100px;
+}
+
+.services-grid>div {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(24px, 3vh, 36px) 24px;
+    background: var(--cream-tint);
+    border: 2px solid var(--ink-line);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px var(--ink-line);
+    transform-style: preserve-3d;
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease, background .4s ease, border-color .4s ease;
+}
+
+.services-grid>div::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--sheen);
+    transform: translateX(-120%);
+    transition: transform .75s cubic-bezier(.22, 1, .36, 1);
+    pointer-events: none;
+}
+
+.services-grid h3 {
+    font-size: 25px;
+    transition: color .35s ease, transform .35s ease;
+}
+
+.services-grid p {
+    font-size: 17px;
+    margin-top: 8px;
+    transition: color .35s ease;
+}
+
+@media (hover: hover) {
+    .services-grid>div:hover {
+        transform: translateY(-12px) rotateX(4deg) rotateY(-3deg);
+        background: var(--ink);
+        border-color: var(--mid);
+        box-shadow: 0 24px 44px var(--ink-line);
+    }
+
+    .services-grid>div:hover::after {
+        transform: translateX(120%);
+    }
+
+    .services-grid>div:hover h3,
+    .services-grid>div:hover p {
+        color: var(--light);
+    }
+
+    .services-grid>div:hover h3 {
+        transform: translateX(4px);
+    }
+}
+
+.services-grid>div:active {
+    transform: translateY(-3px);
+}
+
+/* Balanced line breaks (headings) */
+.services h2 {
+    text-wrap: balance;
+}
+
+/* Balanced line breaks (paragraphs) */
+.services-grid p {
+    text-wrap: pretty;
+}
+
+/* Responsive: tablets & phones (max-width 860px) */
+@media (max-width: 860px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .services-grid>div {
+        min-height: 130px;
+    }
+}
+
+/* Responsive: small phones (max-width 480px) */
+@media (max-width: 480px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .services h2,
+        .services-grid>div {
+            animation: reveal-up ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 24%;
+        }
+
+        .services-grid>div:nth-child(2) {
+            animation-range: entry 2% cover 26%;
+        }
+
+        .services-grid>div:nth-child(3) {
+            animation-range: entry 4% cover 28%;
+        }
+
+        .services-grid>div:nth-child(4) {
+            animation-range: entry 6% cover 30%;
+        }
+    }
+}
+
+/* ============================================================
+   7. PROCESS STEPS
+   "From Your Idea to Your Home" 4 steps
+   HTML: <section class="process">
+   ============================================================ */
+
+.process-list li::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--sheen);
+    transform: translateX(-120%);
+    transition: transform .75s cubic-bezier(.22, 1, .36, 1);
+    pointer-events: none;
+}
+
+/* ---------- PROCESS (FITS FULL VIEWPORT WHEN NAVIGATED) ---------- */
+.process {
+    width: 100%;
+    min-height: calc(100svh - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(48px, 6vh, 80px) var(--pad);
+    background-color: var(--brown);
+    background-image: linear-gradient(rgba(101, 64, 50, .9), rgba(101, 64, 50, .9)), url('assets/bg-process.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: var(--light);
+}
+
+.process-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(20px, 2.5vw, 40px);
+    margin-top: clamp(24px, 4vh, 44px);
+    perspective: 1100px;
+}
+
+.process-list li {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(24px, 3vh, 36px) 24px;
+    background: var(--cream-glass);
+    border: 2px solid var(--cream-line);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px var(--ink-line);
+    transform-style: preserve-3d;
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease, background .4s ease, border-color .4s ease;
+}
+
+.process-list li span {
+    display: block;
+    font-family: var(--serif);
+    font-size: 48px;
+    color: var(--sand);
+    line-height: 1;
+    margin-bottom: 10px;
+    transition: transform .4s cubic-bezier(.22, 1, .36, 1), color .35s ease;
+}
+
+.process-list li h3 {
+    font-size: 25px;
+    transition: color .35s ease, transform .35s ease;
+}
+
+.process-list p {
+    font-size: 17px;
+}
+
+@media (hover: hover) {
+    .process-list li:hover::after {
+        transform: translateX(120%);
+    }
+
+    .process-list li:hover h3 {
+        transform: translateX(4px);
+    }
+
+    .process-list li:hover {
+        transform: translateY(-12px) rotateX(4deg) rotateY(-3deg);
+        background: var(--ink);
+        border-color: var(--mid);
+        box-shadow: 0 24px 44px var(--ink-line);
+    }
+
+    .process-list li:hover span {
+        transform: scale(1.18) translateX(4px);
+        color: var(--mid);
+    }
+}
+
+.process-list li:active {
+    transform: translateY(-3px);
+}
+
+/* Balanced line breaks (headings) */
+.process h2 {
+    text-wrap: balance;
+}
+
+/* Balanced line breaks (paragraphs) */
+.process-list p {
+    text-wrap: pretty;
+}
+
+/* Responsive: tablets & phones (max-width 860px) */
+@media (max-width: 860px) {
+    .process-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .process-list li {
+        padding: 28px 22px;
+    }
+}
+
+/* Responsive: small phones (max-width 480px) */
+@media (max-width: 480px) {
+    .process-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .process h2,
+        .process-list li {
+            animation: reveal-up ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 24%;
+        }
+
+        .process-list li:nth-child(2) {
+            animation-range: entry 2% cover 26%;
+        }
+
+        .process-list li:nth-child(3) {
+            animation-range: entry 4% cover 28%;
+        }
+
+        .process-list li:nth-child(4) {
+            animation-range: entry 6% cover 30%;
+        }
+    }
+}
+
+/* ============================================================
+   8. CATALOG
+   Catalog cards, full-screen drawers, filter + sort buttons, product grid, image viewer
+   HTML: <section class="catalogs" id="catalogs">
+   ============================================================ */
+
+/* ---------- CATALOGS (FITS FULL VIEWPORT WHEN NAVIGATED) ---------- */
+.catalogs {
+    width: 100%;
+    min-height: calc(100svh - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(48px, 6vh, 80px) var(--pad);
+    background-color: var(--linen);
+    background-image: linear-gradient(rgba(214, 184, 154, .92), rgba(214, 184, 154, .92)), url('assets/bg-catalogs.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.catalogs-head {
+    max-width: 56ch;
+    margin-bottom: clamp(24px, 4vh, 44px);
+}
+
+.catalogs-head h2 {
+    font-size: clamp(36px, 4.5vw, 56px);
+    margin-bottom: 10px;
+}
+
+.catalogs-head p {
+    font-size: 18px;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: clamp(20px, 2.5vw, 36px);
+    align-items: stretch;
+}
+
+.catalog-card {
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+    cursor: pointer;
+}
+
+.catalog-card img.cover {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 36vh;
+    height: auto;
+    background: transparent;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+}
+
+.catalog-card h3 {
+    margin-bottom: 10px;
+    font-size: 22px;
+    min-height: 2.2em;
+    transition: color .25s ease;
+}
+
+.catalog-card:hover h3 {
+    color: var(--brown);
+}
+
+.catalog-card .link-btn {
+    margin-top: auto;
+    align-self: flex-start;
+    font-size: 17px;
+}
+
+.ctl {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 1px;
+    height: 1px;
+}
+
+.collection-count {
+    font-size: 14px;
+    color: var(--mid);
+    margin-bottom: 10px;
+}
+
+/* ---------- SUB-COLLECTION DRAWERS ---------- */
+.subs {
+    position: relative;
+}
+
+.sub {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    background: var(--cream);
+    overflow-y: auto;
+    animation: modal-rise .4s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.sub-head {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px var(--pad);
+    background: var(--ink);
+    color: var(--light);
+}
+
+.sub-head h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    margin: 0;
+    color: var(--light);
+}
+
+.sub-total {
+    font-size: 0.5em;
+    font-family: var(--sans);
+    font-weight: 300;
+    color: var(--sand);
+}
+
+.sub-close {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--btn-min);
+    padding: 10px 22px;
+    font-size: 16px;
+    font-weight: 500;
+    border: 2px solid var(--light);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--light);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .25s ease, color .25s ease, transform .2s ease;
+}
+
+.sub-close:hover {
+    background: var(--light);
+    border-color: var(--light);
+    color: var(--ink);
+    transform: translateY(-1px);
+}
+
+.sub-body {
+    padding: clamp(40px, 6vw, 80px) var(--pad);
+}
+
+.shop-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 48px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--ink-line);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-btn,
+.sort-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 20px;
+    font: 500 15px var(--sans);
+    border: 2px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .2s, color .2s, transform .2s;
+    user-select: none;
+}
+
+.sort-btn {
+    padding: 10px 18px;
+}
+
+.filter-btn:hover,
+.sort-btn:hover {
+    background: var(--sand);
+    border-color: var(--ink);
+    color: var(--ink);
+    transform: translateY(-1px);
+}
+
+.sort-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+}
+
+.sort-group>span {
+    margin-right: 6px;
+}
+
+.design-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: clamp(24px, 3vw, 44px);
+}
+
+.design {
+    display: flex;
+}
+
+.design-open {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.design-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.design-img img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.design-open:hover .design-meta h3 {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.design-meta {
+    padding-top: 16px;
+}
+
+.design-cat {
+    font-size: 13px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 4px;
+}
+
+.design-meta h3 {
+    font-size: 24px;
+    margin: 0;
+}
+
+/* ---------- ACTIVE FILTER / SORT PILLS ---------- */
+#beds-f-all:checked~.sub-body .filters label[for="beds-f-all"],
+#beds-f-double:checked~.sub-body .filters label[for="beds-f-double"],
+#beds-f-single:checked~.sub-body .filters label[for="beds-f-single"],
+#beds-f-deck:checked~.sub-body .filters label[for="beds-f-deck"],
+#beds-s-az:checked~.sub-body .sort-group label[for="beds-s-az"],
+#beds-s-za:checked~.sub-body .sort-group label[for="beds-s-za"],
+#beds-s-new:checked~.sub-body .sort-group label[for="beds-s-new"],
+#dining-f-all:checked~.sub-body .filters label[for="dining-f-all"],
+#dining-f-four:checked~.sub-body .filters label[for="dining-f-four"],
+#dining-f-six:checked~.sub-body .filters label[for="dining-f-six"],
+#dining-f-table:checked~.sub-body .filters label[for="dining-f-table"],
+#dining-s-az:checked~.sub-body .sort-group label[for="dining-s-az"],
+#dining-s-za:checked~.sub-body .sort-group label[for="dining-s-za"],
+#dining-s-new:checked~.sub-body .sort-group label[for="dining-s-new"],
+#seating-f-all:checked~.sub-body .filters label[for="seating-f-all"],
+#seating-f-normal:checked~.sub-body .filters label[for="seating-f-normal"],
+#seating-f-high:checked~.sub-body .filters label[for="seating-f-high"],
+#seating-s-az:checked~.sub-body .sort-group label[for="seating-s-az"],
+#seating-s-za:checked~.sub-body .sort-group label[for="seating-s-za"],
+#seating-s-new:checked~.sub-body .sort-group label[for="seating-s-new"],
+#sala-f-all:checked~.sub-body .filters label[for="sala-f-all"],
+#sala-f-set:checked~.sub-body .filters label[for="sala-f-set"],
+#sala-s-az:checked~.sub-body .sort-group label[for="sala-s-az"],
+#sala-s-za:checked~.sub-body .sort-group label[for="sala-s-za"],
+#sala-s-new:checked~.sub-body .sort-group label[for="sala-s-new"],
+#storage-f-all:checked~.sub-body .filters label[for="storage-f-all"],
+#storage-f-closet:checked~.sub-body .filters label[for="storage-f-closet"],
+#storage-f-hanging:checked~.sub-body .filters label[for="storage-f-hanging"],
+#storage-f-china:checked~.sub-body .filters label[for="storage-f-china"],
+#storage-s-az:checked~.sub-body .sort-group label[for="storage-s-az"],
+#storage-s-za:checked~.sub-body .sort-group label[for="storage-s-za"],
+#storage-s-new:checked~.sub-body .sort-group label[for="storage-s-new"] {
+    background: var(--ink);
+    color: var(--light);
+    border-color: var(--ink);
+}
+
+/* ---------- OPEN A COLLECTION ---------- */
+#cat-beds:checked~.subs .sub-beds,
+#cat-dining:checked~.subs .sub-dining,
+#cat-seating:checked~.subs .sub-seating,
+#cat-sala:checked~.subs .sub-sala,
+#cat-storage:checked~.subs .sub-storage {
+    display: block;
+}
+
+/* ---------- FILTERS & SORTING ---------- */
+#beds-f-all:checked~.sub-body .design {
+    display: flex;
+}
+
+#beds-f-double:checked~.sub-body .design:not([data-tag="double"]) {
+    display: none;
+}
+
+#beds-f-single:checked~.sub-body .design:not([data-tag="single"]) {
+    display: none;
+}
+
+#beds-f-deck:checked~.sub-body .design:not([data-tag="deck"]) {
+    display: none;
+}
+
+#beds-s-az:checked~.sub-body .design {
+    order: var(--az);
+}
+
+#beds-s-za:checked~.sub-body .design {
+    order: var(--za);
+}
+
+#beds-s-new:checked~.sub-body .design {
+    order: var(--new);
+}
+
+#dining-f-all:checked~.sub-body .design {
+    display: flex;
+}
+
+#dining-f-four:checked~.sub-body .design:not([data-tag="four"]) {
+    display: none;
+}
+
+#dining-f-six:checked~.sub-body .design:not([data-tag="six"]) {
+    display: none;
+}
+
+#dining-f-table:checked~.sub-body .design:not([data-tag="table"]) {
+    display: none;
+}
+
+#dining-s-az:checked~.sub-body .design {
+    order: var(--az);
+}
+
+#dining-s-za:checked~.sub-body .design {
+    order: var(--za);
+}
+
+#dining-s-new:checked~.sub-body .design {
+    order: var(--new);
+}
+
+#seating-f-all:checked~.sub-body .design {
+    display: flex;
+}
+
+#seating-f-normal:checked~.sub-body .design:not([data-tag="normal"]) {
+    display: none;
+}
+
+#seating-f-high:checked~.sub-body .design:not([data-tag="high"]) {
+    display: none;
+}
+
+#seating-s-az:checked~.sub-body .design {
+    order: var(--az);
+}
+
+#seating-s-za:checked~.sub-body .design {
+    order: var(--za);
+}
+
+#seating-s-new:checked~.sub-body .design {
+    order: var(--new);
+}
+
+#sala-f-all:checked~.sub-body .design {
+    display: flex;
+}
+
+#sala-f-set:checked~.sub-body .design:not([data-tag="set"]) {
+    display: none;
+}
+
+#sala-s-az:checked~.sub-body .design {
+    order: var(--az);
+}
+
+#sala-s-za:checked~.sub-body .design {
+    order: var(--za);
+}
+
+#sala-s-new:checked~.sub-body .design {
+    order: var(--new);
+}
+
+#storage-f-all:checked~.sub-body .design {
+    display: flex;
+}
+
+#storage-f-closet:checked~.sub-body .design:not([data-tag="closet"]) {
+    display: none;
+}
+
+#storage-f-hanging:checked~.sub-body .design:not([data-tag="hanging"]) {
+    display: none;
+}
+
+#storage-f-china:checked~.sub-body .design:not([data-tag="china"]) {
+    display: none;
+}
+
+#storage-s-az:checked~.sub-body .design {
+    order: var(--az);
+}
+
+#storage-s-za:checked~.sub-body .design {
+    order: var(--za);
+}
+
+#storage-s-new:checked~.sub-body .design {
+    order: var(--new);
+}
+
+/* ---------- IMAGE VIEWER ---------- */
+.sub-viewer,
+.viewer-item {
+    display: none;
+}
+
+#beds-v-1:checked~.sub-viewer,
+#beds-v-2:checked~.sub-viewer,
+#beds-v-3:checked~.sub-viewer,
+#beds-v-4:checked~.sub-viewer,
+#beds-v-5:checked~.sub-viewer,
+#beds-v-6:checked~.sub-viewer,
+#beds-v-7:checked~.sub-viewer,
+#beds-v-8:checked~.sub-viewer,
+#dining-v-1:checked~.sub-viewer,
+#dining-v-2:checked~.sub-viewer,
+#dining-v-3:checked~.sub-viewer,
+#dining-v-4:checked~.sub-viewer,
+#dining-v-5:checked~.sub-viewer,
+#dining-v-6:checked~.sub-viewer,
+#dining-v-7:checked~.sub-viewer,
+#dining-v-8:checked~.sub-viewer,
+#seating-v-1:checked~.sub-viewer,
+#seating-v-2:checked~.sub-viewer,
+#seating-v-3:checked~.sub-viewer,
+#sala-v-1:checked~.sub-viewer,
+#sala-v-2:checked~.sub-viewer,
+#storage-v-1:checked~.sub-viewer,
+#storage-v-2:checked~.sub-viewer,
+#storage-v-3:checked~.sub-viewer,
+#storage-v-4:checked~.sub-viewer,
+#storage-v-5:checked~.sub-viewer,
+#storage-v-6:checked~.sub-viewer,
+#storage-v-7:checked~.sub-viewer,
+#storage-v-8:checked~.sub-viewer,
+#storage-v-9:checked~.sub-viewer,
+#storage-v-10:checked~.sub-viewer {
+    display: block;
+}
+
+#beds-v-1:checked~.sub-viewer .vi-1,
+#beds-v-2:checked~.sub-viewer .vi-2,
+#beds-v-3:checked~.sub-viewer .vi-3,
+#beds-v-4:checked~.sub-viewer .vi-4,
+#beds-v-5:checked~.sub-viewer .vi-5,
+#beds-v-6:checked~.sub-viewer .vi-6,
+#beds-v-7:checked~.sub-viewer .vi-7,
+#beds-v-8:checked~.sub-viewer .vi-8,
+#dining-v-1:checked~.sub-viewer .vi-1,
+#dining-v-2:checked~.sub-viewer .vi-2,
+#dining-v-3:checked~.sub-viewer .vi-3,
+#dining-v-4:checked~.sub-viewer .vi-4,
+#dining-v-5:checked~.sub-viewer .vi-5,
+#dining-v-6:checked~.sub-viewer .vi-6,
+#dining-v-7:checked~.sub-viewer .vi-7,
+#dining-v-8:checked~.sub-viewer .vi-8,
+#seating-v-1:checked~.sub-viewer .vi-1,
+#seating-v-2:checked~.sub-viewer .vi-2,
+#seating-v-3:checked~.sub-viewer .vi-3,
+#sala-v-1:checked~.sub-viewer .vi-1,
+#sala-v-2:checked~.sub-viewer .vi-2,
+#storage-v-1:checked~.sub-viewer .vi-1,
+#storage-v-2:checked~.sub-viewer .vi-2,
+#storage-v-3:checked~.sub-viewer .vi-3,
+#storage-v-4:checked~.sub-viewer .vi-4,
+#storage-v-5:checked~.sub-viewer .vi-5,
+#storage-v-6:checked~.sub-viewer .vi-6,
+#storage-v-7:checked~.sub-viewer .vi-7,
+#storage-v-8:checked~.sub-viewer .vi-8,
+#storage-v-9:checked~.sub-viewer .vi-9,
+#storage-v-10:checked~.sub-viewer .vi-10 {
+    display: flex;
+}
+
+.sub-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+}
+
+.viewer-item {
+    position: fixed;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.viewer-backdrop {
+    position: absolute;
+    inset: 0;
+    background: var(--ink-veil);
+    backdrop-filter: blur(8px);
+    cursor: zoom-out;
+}
+
+.viewer-box {
+    position: relative;
+    z-index: 1;
+    width: min(1100px, 92vw);
+    max-height: 92vh;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    animation: modal-rise .35s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.viewer-figure {
+    flex: 1;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--light);
+}
+
+.viewer-figure img {
+    max-width: 100%;
+    max-height: 66vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.viewer-figure figcaption {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.viewer-figure h3 {
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: var(--light);
+}
+
+.viewer-figure p {
+    font-size: 16px;
+    max-width: 60ch;
+}
+
+.viewer-figure .design-cat {
+    color: var(--sand);
+}
+
+.viewer-inquire {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--btn-min);
+    padding: 10px 26px;
+    background: var(--light);
+    color: var(--ink);
+    border: 2px solid var(--light);
+    border-radius: 4px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: .04em;
+    transition: background .2s, border-color .2s, color .2s, transform .2s;
+}
+
+.viewer-inquire:hover {
+    background: var(--sand);
+    border-color: var(--sand);
+    color: var(--ink);
+    transform: translateY(-2px);
+}
+
+.viewer-inquire:focus-visible {
+    outline: var(--focus-ring-dark);
+    outline-offset: 3px;
+}
+
+.viewer-close {
+    position: absolute;
+    top: -8px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--btn-min);
+    min-height: var(--btn-min);
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    color: var(--light);
+    font-size: 36px;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform .25s ease, background .25s ease, border-color .25s ease;
+}
+
+.viewer-close:hover {
+    background: var(--cream-glass);
+    border-color: var(--light);
+    color: var(--light);
+    transform: rotate(90deg);
+}
+
+.viewer-nav {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid var(--light);
+    background: var(--ink);
+    color: var(--light);
+    font-size: 34px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .25s ease, transform .2s ease;
+}
+
+.viewer-nav:hover {
+    background: var(--brown);
+    border-color: var(--light);
+    transform: scale(1.08);
+}
+
+/* Framed image: border & shadow */
+.catalog-card img.cover,
+.design-img img,
+.viewer-figure img {
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    box-shadow: 0 10px 24px rgba(61, 41, 35, 0.16);
+    filter: none;
+    transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.viewer-figure img {
+    border-color: var(--sand);
+}
+
+/* Framed image: hover */
+.catalog-card:hover img.cover,
+.design-open:hover .design-img img {
+    transform: translateY(-6px) scale(1.015);
+    border-color: var(--mid);
+    box-shadow: 0 20px 38px rgba(61, 41, 35, 0.28);
+    filter: none;
+}
+
+.viewer-figure img:hover {
+    transform: scale(1.015);
+    border-color: var(--light);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- ACCESSIBLE FOCUS RINGS ---------- */
+#cat-beds:focus-visible~.catalog-grid label[for="cat-beds"],
+#cat-dining:focus-visible~.catalog-grid label[for="cat-dining"],
+#cat-seating:focus-visible~.catalog-grid label[for="cat-seating"],
+#cat-sala:focus-visible~.catalog-grid label[for="cat-sala"],
+#cat-storage:focus-visible~.catalog-grid label[for="cat-storage"],
+#beds-f-all:focus-visible~.sub-body .filters label[for="beds-f-all"],
+#beds-f-double:focus-visible~.sub-body .filters label[for="beds-f-double"],
+#beds-f-single:focus-visible~.sub-body .filters label[for="beds-f-single"],
+#beds-f-deck:focus-visible~.sub-body .filters label[for="beds-f-deck"],
+#dining-f-all:focus-visible~.sub-body .filters label[for="dining-f-all"],
+#dining-f-four:focus-visible~.sub-body .filters label[for="dining-f-four"],
+#dining-f-six:focus-visible~.sub-body .filters label[for="dining-f-six"],
+#dining-f-table:focus-visible~.sub-body .filters label[for="dining-f-table"],
+#seating-f-all:focus-visible~.sub-body .filters label[for="seating-f-all"],
+#seating-f-normal:focus-visible~.sub-body .filters label[for="seating-f-normal"],
+#seating-f-high:focus-visible~.sub-body .filters label[for="seating-f-high"],
+#sala-f-all:focus-visible~.sub-body .filters label[for="sala-f-all"],
+#sala-f-set:focus-visible~.sub-body .filters label[for="sala-f-set"],
+#storage-f-all:focus-visible~.sub-body .filters label[for="storage-f-all"],
+#storage-f-closet:focus-visible~.sub-body .filters label[for="storage-f-closet"],
+#storage-f-hanging:focus-visible~.sub-body .filters label[for="storage-f-hanging"],
+#storage-f-china:focus-visible~.sub-body .filters label[for="storage-f-china"],
+#beds-s-az:focus-visible~.sub-body .sort-group label[for="beds-s-az"],
+#beds-s-za:focus-visible~.sub-body .sort-group label[for="beds-s-za"],
+#beds-s-new:focus-visible~.sub-body .sort-group label[for="beds-s-new"],
+#dining-s-az:focus-visible~.sub-body .sort-group label[for="dining-s-az"],
+#dining-s-za:focus-visible~.sub-body .sort-group label[for="dining-s-za"],
+#dining-s-new:focus-visible~.sub-body .sort-group label[for="dining-s-new"],
+#seating-s-az:focus-visible~.sub-body .sort-group label[for="seating-s-az"],
+#seating-s-za:focus-visible~.sub-body .sort-group label[for="seating-s-za"],
+#seating-s-new:focus-visible~.sub-body .sort-group label[for="seating-s-new"],
+#sala-s-az:focus-visible~.sub-body .sort-group label[for="sala-s-az"],
+#sala-s-za:focus-visible~.sub-body .sort-group label[for="sala-s-za"],
+#sala-s-new:focus-visible~.sub-body .sort-group label[for="sala-s-new"],
+#storage-s-az:focus-visible~.sub-body .sort-group label[for="storage-s-az"],
+#storage-s-za:focus-visible~.sub-body .sort-group label[for="storage-s-za"],
+#storage-s-new:focus-visible~.sub-body .sort-group label[for="storage-s-new"],
+#beds-v-1:focus-visible~.sub-body .design-grid label[for="beds-v-1"],
+#beds-v-2:focus-visible~.sub-body .design-grid label[for="beds-v-2"],
+#beds-v-3:focus-visible~.sub-body .design-grid label[for="beds-v-3"],
+#beds-v-4:focus-visible~.sub-body .design-grid label[for="beds-v-4"],
+#beds-v-5:focus-visible~.sub-body .design-grid label[for="beds-v-5"],
+#beds-v-6:focus-visible~.sub-body .design-grid label[for="beds-v-6"],
+#beds-v-7:focus-visible~.sub-body .design-grid label[for="beds-v-7"],
+#beds-v-8:focus-visible~.sub-body .design-grid label[for="beds-v-8"],
+#dining-v-1:focus-visible~.sub-body .design-grid label[for="dining-v-1"],
+#dining-v-2:focus-visible~.sub-body .design-grid label[for="dining-v-2"],
+#dining-v-3:focus-visible~.sub-body .design-grid label[for="dining-v-3"],
+#dining-v-4:focus-visible~.sub-body .design-grid label[for="dining-v-4"],
+#dining-v-5:focus-visible~.sub-body .design-grid label[for="dining-v-5"],
+#dining-v-6:focus-visible~.sub-body .design-grid label[for="dining-v-6"],
+#dining-v-7:focus-visible~.sub-body .design-grid label[for="dining-v-7"],
+#dining-v-8:focus-visible~.sub-body .design-grid label[for="dining-v-8"],
+#seating-v-1:focus-visible~.sub-body .design-grid label[for="seating-v-1"],
+#seating-v-2:focus-visible~.sub-body .design-grid label[for="seating-v-2"],
+#seating-v-3:focus-visible~.sub-body .design-grid label[for="seating-v-3"],
+#sala-v-1:focus-visible~.sub-body .design-grid label[for="sala-v-1"],
+#sala-v-2:focus-visible~.sub-body .design-grid label[for="sala-v-2"],
+#storage-v-1:focus-visible~.sub-body .design-grid label[for="storage-v-1"],
+#storage-v-2:focus-visible~.sub-body .design-grid label[for="storage-v-2"],
+#storage-v-3:focus-visible~.sub-body .design-grid label[for="storage-v-3"],
+#storage-v-4:focus-visible~.sub-body .design-grid label[for="storage-v-4"],
+#storage-v-5:focus-visible~.sub-body .design-grid label[for="storage-v-5"],
+#storage-v-6:focus-visible~.sub-body .design-grid label[for="storage-v-6"],
+#storage-v-7:focus-visible~.sub-body .design-grid label[for="storage-v-7"],
+#storage-v-8:focus-visible~.sub-body .design-grid label[for="storage-v-8"],
+#storage-v-9:focus-visible~.sub-body .design-grid label[for="storage-v-9"],
+#storage-v-10:focus-visible~.sub-body .design-grid label[for="storage-v-10"] {
+    outline: var(--focus-ring);
+    outline-offset: 4px;
+}
+
+/* Balanced line breaks (headings) */
+.catalogs-head h2 {
+    text-wrap: balance;
+}
+
+/* Balanced line breaks (paragraphs) */
+.catalogs-head p {
+    text-wrap: pretty;
+}
+
+/* Responsive: tablets & phones (max-width 860px) */
+@media (max-width: 860px) {
+    .catalog-grid,
+    .design-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .catalog-card img.cover {
+        max-height: none;
+    }
+
+    .viewer-box {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .viewer-nav {
+        position: absolute;
+        top: 38%;
+    }
+
+    .viewer-prev {
+        left: 4px;
+    }
+
+    .viewer-next {
+        right: 4px;
+    }
+
+    .viewer-figure img {
+        max-height: 56vh;
+    }
+
+    .sub-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Responsive: small phones (max-width 480px) */
+@media (max-width: 480px) {
+    .design-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .catalogs-head,
+        .catalog-card {
+            animation: reveal-up ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 24%;
+        }
+
+        .catalog-card:nth-child(2) {
+            animation-range: entry 2% cover 26%;
+        }
+
+        .catalog-card:nth-child(3) {
+            animation-range: entry 4% cover 28%;
+        }
+
+        .catalog-card:nth-child(4) {
+            animation-range: entry 6% cover 30%;
+        }
+
+        .catalog-card:nth-child(5) {
+            animation-range: entry 8% cover 32%;
+        }
+    }
+}
+
+/* ============================================================
+   9. VISIT US + MAP
+   Shop info, photo, Google map
+   HTML: <section class="visit" id="visit">
+   ============================================================ */
+
+/* ---------- VISIT (FITS FULL VIEWPORT + INTERACTIVE MAP) ---------- */
+.visit {
+    width: 100%;
+    min-height: calc(100svh - var(--header-h));
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(36px, 6vw, 90px);
+    align-items: center;
+    padding: clamp(48px, 6vh, 80px) var(--pad);
+    background-color: var(--cream);
+    background-image: linear-gradient(rgba(246, 238, 227, .93), rgba(246, 238, 227, .93)), url('assets/bg-visit.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.visit-eyebrow {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 8px;
+}
+
+.visit-info h2 {
+    margin-bottom: 12px;
+}
+
+.visit-lead {
+    font-size: 18px;
+    max-width: 42ch;
+    margin-bottom: 24px;
+    color: var(--brown);
+}
+
+.visit-ledger {
+    border-top: 1px solid var(--ink-line);
+    margin-bottom: 24px;
+}
+
+.visit-ledger>div {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--ink-line);
+    transition: padding-left .3s ease, background .3s ease;
+}
+
+.visit-ledger>div:hover {
+    padding-left: 10px;
+    background: var(--cream-tint);
+}
+
+.visit-ledger dt {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    padding-top: 3px;
+}
+
+.visit-ledger dd {
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.visit-ledger dd a {
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+}
+
+.visit-ledger dd a:hover {
+    color: var(--brown);
+}
+
+.visit-media {
+    display: grid;
+    gap: 16px;
+    position: relative;
+    z-index: 2;
+}
+
+.visit-photo img {
+    width: 100%;
+    max-height: 38vh;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.visit-map {
+    position: relative;
+    z-index: 3;
+    min-height: 220px;
+}
+
+.visit-map iframe {
+    display: block;
+    width: 100%;
+    height: 220px;
+    min-height: 220px;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    pointer-events: auto;
+    transition: box-shadow .4s ease;
+}
+
+.visit-map iframe:hover {
+    box-shadow: 0 16px 32px var(--ink-line);
+}
+
+/* Framed image: border & shadow */
+.visit-photo img {
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    box-shadow: 0 10px 24px rgba(61, 41, 35, 0.16);
+    filter: none;
+    transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Framed image: hover */
+.visit-photo img:hover {
+    transform: translateY(-6px) scale(1.015);
+    border-color: var(--mid);
+    box-shadow: 0 20px 38px rgba(61, 41, 35, 0.28);
+    filter: none;
+}
+
+/* Balanced line breaks (headings) */
+.visit-info h2 {
+    text-wrap: balance;
+}
+
+/* Balanced line breaks (paragraphs) */
+.visit-lead {
+    text-wrap: pretty;
+}
+
+/* Responsive: tablets & phones (max-width 860px) */
+@media (max-width: 860px) {
+    .visit {
+        min-height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .visit-photo img {
+        max-height: none;
+    }
+
+    .visit-ledger>div {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .visit-info {
+            animation: reveal-right ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 70%;
+        }
+
+        .visit-photo img {
+            animation: reveal-curtain ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 70%;
+        }
+    }
+}
+
+/* ============================================================
+   10. FOOTER
+   Bottom footer
+   HTML: <footer class="footer">
+   ============================================================ */
+
+.footer a:focus-visible {
+    outline: var(--focus-ring-dark);
+    outline-offset: 3px;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+    width: 100%;
+    background: var(--ink);
+    color: var(--light);
+    padding: 64px var(--pad);
+    border-top: 2px solid var(--mid);
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.3fr;
+    gap: 30px;
+}
+
+.footer h4 {
+    font: 500 16px var(--sans);
+    color: var(--sand);
+    margin-bottom: 12px;
+}
+
+.footer p,
+.footer li {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.footer a:hover {
+    color: var(--rose);
+}
+
+/* Responsive: tablets & phones (max-width 860px) */
+@media (max-width: 860px) {
+    .footer-inner {
+        grid-template-columns: 1fr;
+    }
+}
