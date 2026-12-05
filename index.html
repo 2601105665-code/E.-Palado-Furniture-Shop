@@ -1,1379 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>E. Palado Furniture | Malaybalay City, Bukidnon</title>
-
-    <!-- Website tab logo (favicon) -->
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<!--
-  PAGE MAP (top to bottom)  |  the number = the matching section in style.css
-  2. Header + menu ............. style.css section 2
-  3. Hero banner (#home) ....... style.css section 3
-  4. Statement + Story popup ... style.css sections 4 and 4b
-  5. Furniture rows (#collection) style.css section 5
-  6. Services (#services) ...... style.css section 6
-  7. Process steps ............. style.css section 7
-  8. Catalog (#catalogs) ....... style.css section 8
-  9. Visit (#visit) ............ style.css section 9
-  10. Footer ................... style.css section 10
-  (Section 1 = shared base: colours, fonts, buttons.)
--->
-
-
-<!-- ============================================================
-     2. HEADER + MENU   (.site-header)
-     Styles: style.css, section 2
-     ============================================================ -->
-
-<header class="site-header">
-    <a href="#home" class="logo"><img src="assets/download.png" alt="E. Palado Furniture"></a>
-    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
-    <label for="menu-toggle" class="menu-button" aria-hidden="true"><span></span><span></span><span></span></label>
-    <nav class="menu">
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#collection">Furniture</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#catalogs">Catalogs</a></li>
-            <li><a href="#visit">Visit</a></li>
-        </ul>
-    </nav>
-</header>
-
-<main>
-
-<!-- ============================================================
-     3. HERO BANNER   (#home)
-     Styles: style.css, section 3
-     ============================================================ -->
-
-<section class="hero" id="home">
-    <img src="assets/1st section.jpg" alt="Handcrafted wooden furniture">
-    <div class="hero-text">
-        <h1>Made for Your Home, Crafted for Your Style.</h1>
-        <p>Beds, tables, chairs and custom pieces built to fit your home.</p>
-        <a href="#collection" class="link-btn">View furniture</a>
-    </div>
-</section>
-
-<!-- ============================================================
-     4. STATEMENT + "READ OUR STORY" POPUP   (.statement)
-     Styles: style.css, section 4
-     ============================================================ -->
-
-<section class="statement">
-    <p>Every Piece Begins with a Plank of Wood and a Conversation.</p>
-
-    <input type="checkbox" id="story-toggle" class="story-toggle" aria-hidden="true">
-    <label for="story-toggle" class="story-button">Read Our Story</label>
-
-    <label for="story-toggle" class="story-backdrop" aria-label="Close story"></label>
-    <div class="story-dialog" role="dialog" aria-modal="true" aria-labelledby="story-title">
-
-        <header class="story-header">
-            <span class="story-brand">E. Palado Furniture</span>
-            <label for="story-toggle" class="story-close" aria-label="Close">&times;</label>
-        </header>
-
-        <div class="story-page">
-
-            <!-- TIP: add the founder's name, the year the shop started, and a family photo here -->
-            <!-- Story: intro -->
-            <section class="story-intro">
-                <span class="story-eyebrow">The E. Palado Story</span>
-                <h2 id="story-title">Honest Wood, Careful Hands, <em>Furniture Made for Your Home</em></h2>
-                <p>E. Palado Furniture is a family-owned furniture business in Malaybalay City, Bukidnon, founded by Espirato Palado Sr. and passed down to the next generation, Espirato Palado Jr. Built on a foundation of hard work, dedication, and craftsmanship, the business continues to carry the family legacy of creating quality wooden furniture and customized designs for local customers.</p>
-                <p>Every piece begins with a plank of wood and a conversation. Guided by the skills and knowledge passed down from father to son, we listen to our customers and carefully turn their ideas into furniture made with patience and attention to detail. More than just a business, E. Palado Furniture represents a family tradition one that continues to grow with every generation and lives on through every piece we create.</p>
-            </section>
-
-            <!-- Story: two portraits -->
-            <section class="story-duo">
-                <figure>
-                    <img src="assets\father.jpg" alt="E. Palado Furniture Shop">
-                    <figcaption>Espirato Palado Sr.</figcaption>
-                </figure>
-                <figure>
-                    <img src="assets\brother.jpg" alt="Handmade wooden bed">
-                    <figcaption>Espirato Palado Jr.</figcaption>
-                </figure>
-            </section>
-
-            <!-- Story: Our Craft (steps) -->
-            <section class="story-split story-band">
-                <div class="story-split-text">
-                    <span class="story-eyebrow">Our Craft</span>
-                    <h2>How Every Piece <em>Comes to Life</em></h2>
-                    <p>Each piece is built and finished in our own shop, shaped by the size of your space, the wood you choose, and the style you have in mind.</p>
-                    <ol class="story-steps">
-                        <li><b>01</b><span>Tell us what you need and the space it is for.</span></li>
-                        <li><b>02</b><span>We agree on the size, wood and style together.</span></li>
-                        <li><b>03</b><span>Your piece is built and finished by hand in our shop.</span></li>
-                        <li><b>04</b><span>We check every detail before it goes home with you.</span></li>
-                    </ol>
-                </div>
-                <div class="story-split-media">
-                    <img src="assets\xandering.jpg" alt="Handmade wooden chairs">
-                </div>
-            </section>
-
-            <!-- Story: Built to Be Lived In -->
-            <section class="story-split reverse">
-                <div class="story-split-text">
-                    <span class="story-eyebrow">Beyond New Furniture</span>
-                    <h2>Built to Be <em>Lived In</em></h2>
-                    <p>We build beds, dining tables, chairs, sala sets and cabinets for homes. We also repair, refinish and custom-build for offices, cafes and local shops.</p>
-                    <p>Bring a photo or a sketch and we will build it to fit your space.</p>
-                </div>
-                <div class="story-split-media">
-                    <img src="assets\sketch.jpg" alt="Wooden sala set">
-                </div>
-            </section>
-
-            <!-- Story: values cards -->
-            <section class="story-values">
-                <span class="story-eyebrow">Our Principles</span>
-                <h2>Built on <em>values we keep</em></h2>
-                <div class="story-values-grid">
-                    <article class="value-card">
-                        <img src="assets\wooden bed.jpg" alt="Handmade wooden cabinet">
-                        <div class="value-body">
-                            <span class="value-no">01</span>
-                            <h3>Our Craft</h3>
-                            <p>Solid frames, careful joinery and hand finishing, so every piece is built to last for years.</p>
-                        </div>
-                    </article>
-                    <article class="value-card">
-                        <img src="assets\sketch2.jpg" alt="Wooden dining table">
-                        <div class="value-body">
-                            <span class="value-no">02</span>
-                            <h3>Our Promise</h3>
-                            <p>We agree on the size, wood and style with you first, and we check every detail before your piece goes home.</p>
-                        </div>
-                    </article>
-                    <article class="value-card">
-                        <img src="assets\shop1.jpg" alt="E. Palado Furniture Shop">
-                        <div class="value-body">
-                            <span class="value-no">03</span>
-                            <h3>Our Community</h3>
-                            <p>Proudly made in Malaybalay City for local families, offices and shops who want furniture built close to home.</p>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Story: call to action -->
-            <section class="story-cta">
-                <span class="story-eyebrow">Visit or Message Us</span>
-                <h2>Let's Build <em>Yours</em></h2>
-                <p>Visit our shop in Malaybalay City to see our work and talk about the piece you have in mind.</p>
-                <div class="story-cta-actions">
-                    <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="link-btn">Message us on Facebook</a>
-                    <label for="story-toggle" class="story-done">Back to website</label>
-                </div>
-            </section>
-
-        </div>
-    </div>
-</section>
-
-<!-- ============================================================
-     5. FURNITURE ROWS   (#collection)
-     Styles: style.css, section 5
-     ============================================================ -->
-
-<section class="collection" id="collection">
-
-    <!-- Furniture row 1 -->
-    <article class="feature">
-        <div class="feature-photos">
-            <img src="assets/wooden bed.jpg" alt="Wooden bed">
-        </div>
-        <div class="feature-text">
-            <h2>Wooden Beds</h2>
-            <p>Solid frames and headboards in the wood and size you choose.</p>
-            <a href="#catalogs" class="link-btn">View bed catalog</a>
-        </div>
-    </article>
-
-    <!-- Furniture row 2 -->
-    <article class="feature reverse">
-        <img src="assets/dining table.jpg" alt="Dining table">
-        <div class="feature-text">
-            <h2>Dining Tables</h2>
-            <p>Tables for the family meal, built to last for years.</p>
-            <a href="#catalogs" class="link-btn">View dining catalog</a>
-        </div>
-    </article>
-
-    <!-- Furniture row 3 -->
-    <article class="feature">
-        <img src="assets/chair.jpg" alt="Wooden chairs">
-        <div class="feature-text">
-            <h2>Chairs and Seating</h2>
-            <p>Sturdy chairs and benches finished by hand.</p>
-            <a href="#catalogs" class="link-btn">View seating catalog</a>
-        </div>
-    </article>
-
-    <!-- Furniture row 4 -->
-    <article class="feature reverse">
-        <img src="assets/sala 1.jpg" alt="Sala set">
-        <div class="feature-text">
-            <h2>Sala Sets</h2>
-            <p>Comfortable wooden living room sets crafted for gathering and everyday relaxation.</p>
-            <a href="#catalogs" class="link-btn">View all catalogs</a>
-        </div>
-    </article>
-
-    <!-- Furniture row 5 -->
-    <article class="feature">
-        <img src="assets/cabinet.jpg" alt="Cabinet">
-        <div class="feature-text">
-            <h2>Cabinets</h2>
-            <p>Beautifully crafted cabinets that bring style and organization to your home.</p>
-            <a href="#catalogs" class="link-btn">View all catalogs</a>
-        </div>
-    </article>
-
-</section>
-
-<!-- ============================================================
-     6. SERVICES   (#services)
-     Styles: style.css, section 6
-     ============================================================ -->
-
-<section class="services" id="services">
-    <h2>Beyond New Furniture</h2>
-    <div class="services-grid">
-        <div>
-            <h3>Repair and restoration</h3>
-            <p>Fix loose joints, broken parts, and worn frames so well-loved pieces feel sturdy again.</p>
-        </div>
-        <div>
-            <h3>Refinishing</h3>
-            <p>Sand, stain, and seal older wood surfaces to bring back their natural grain and warm luster.</p>
-        </div>
-        <div>
-            <h3>Commercial and on-site work</h3>
-            <p>Built-in cabinetry, counters, and durable seating tailored for offices, cafes, and local shops.</p>
-        </div>
-        <div>
-            <h3>Custom fabrication</h3>
-            <p>One-of-a-kind pieces built from your measurements, photos, or sketches to match your home.</p>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================================
-     7. PROCESS STEPS   (.process)
-     Styles: style.css, section 7
-     ============================================================ -->
-
-<section class="process">
-    <h2>From Your Idea to Your Home</h2>
-    <ol class="process-list">
-        <li><span>1</span><h3>Share your idea</h3><p>Tell us what you need and the space it is for.</p></li>
-        <li><span>2</span><h3>Plan the design</h3><p>We agree on the size, wood and style together.</p></li>
-        <li><span>3</span><h3>Built by hand</h3><p>Your piece is built and finished in our shop.</p></li>
-        <li><span>4</span><h3>Ready for home</h3><p>We check every detail before it goes with you.</p></li>
-    </ol>
-</section>
-
-<!-- ============================================================
-     8. CATALOG   (#catalogs)
-     Styles: style.css, section 8
-     ============================================================ -->
-
-<section class="catalogs" id="catalogs">
-    <div class="catalogs-head">
-        <h2>Our catalog</h2>
-        <p>Choose a collection to browse its pieces. Click any piece to view it larger.</p>
-    </div>
-    <!-- Hidden radio buttons: remember which collection is open (cat-none = all closed) -->
-    <input type="radio" name="catopen" id="cat-none" class="ctl" checked>
-    <input type="radio" name="catopen" id="cat-beds" class="ctl">
-    <input type="radio" name="catopen" id="cat-dining" class="ctl">
-    <input type="radio" name="catopen" id="cat-seating" class="ctl">
-    <input type="radio" name="catopen" id="cat-sala" class="ctl">
-    <input type="radio" name="catopen" id="cat-storage" class="ctl">
-    <!-- Catalog cards: clicking a card checks its radio, which opens that collection -->
-    <div class="catalog-grid">
-            <label for="cat-beds" class="catalog-card">
-                <img class="cover" src="assets/bed 8.jpg" alt="Beds collection">
-                <h3>Beds collection</h3>
-                <span class="link-btn">View designs</span>
-            </label>
-            <label for="cat-dining" class="catalog-card">
-                <img class="cover" src="assets/dining 2.jpg" alt="Dining collection">
-                <h3>Dining collection</h3>
-                <span class="link-btn">View designs</span>
-            </label>
-            <label for="cat-seating" class="catalog-card">
-                <img class="cover" src="assets/seat 1.jpg" alt="Seating collection">
-                <h3>Seating collection</h3>
-                <span class="link-btn">View designs</span>
-            </label>
-            <label for="cat-sala" class="catalog-card">
-                <img class="cover" src="assets/sala 1.jpg" alt="Sala Set collection">
-                <h3>Sala Set collection</h3>
-                <span class="link-btn">View designs</span>
-            </label>
-            <label for="cat-storage" class="catalog-card">
-                <img class="cover" src="assets/cabinet 8.jpg" alt="Cabinet collection">
-                <h3>Cabinet collection</h3>
-                <span class="link-btn">View designs</span>
-            </label>
-    </div>
-
-    <!-- Collection drawers: Beds, Dining, Seating, Sala Set, Cabinet (each opens full screen) -->
-    <div class="subs">
-
-        <!-- ================= BEDS ================= -->
-        <div class="sub sub-beds">
-            <!-- Hidden radios: filter, sort and image-viewer state -->
-            <input type="radio" name="beds-filter" id="beds-f-all" class="ctl" checked>
-            <input type="radio" name="beds-filter" id="beds-f-double" class="ctl">
-            <input type="radio" name="beds-filter" id="beds-f-single" class="ctl">
-            <input type="radio" name="beds-filter" id="beds-f-deck" class="ctl">
-            <input type="radio" name="beds-sort" id="beds-s-az" class="ctl" checked>
-            <input type="radio" name="beds-sort" id="beds-s-za" class="ctl">
-            <input type="radio" name="beds-sort" id="beds-s-new" class="ctl">
-            <input type="radio" name="beds-view" id="beds-v-none" class="ctl" checked>
-            <input type="radio" name="beds-view" id="beds-v-1" class="ctl">
-            <input type="radio" name="beds-view" id="beds-v-2" class="ctl">
-            <input type="radio" name="beds-view" id="beds-v-3" class="ctl">
-            <input type="radio" name="beds-view" id="beds-v-4" class="ctl">
-            <input type="radio" name="beds-view" id="beds-v-5" class="ctl">
-            <input type="radio" name="beds-view" id="beds-v-6" class="ctl">
-            <input type="radio" name="beds-view" id="beds-v-7" class="ctl">
-            <input type="radio" name="beds-view" id="beds-v-8" class="ctl">
-            <!-- Title bar + back button -->
-            <header class="sub-head">
-                <h2>Beds</h2>
-                <label for="cat-none" class="sub-close">&larr;Back to catalog</label>
-            </header>
-            <!-- Filter/sort buttons + product grid -->
-            <div class="sub-body">
-                <div class="shop-toolbar">
-                    <div class="filters">
-                        <label for="beds-f-all" class="filter-btn">All</label>
-                        <label for="beds-f-double" class="filter-btn">Double Size</label>
-                        <label for="beds-f-single" class="filter-btn">Single Size</label>
-                        <label for="beds-f-deck" class="filter-btn">Double Deck</label>
-                    </div>
-                    <div class="sort-group">
-                        <span>Sort by</span>
-                        <label for="beds-s-az" class="sort-btn">Name A to Z</label>
-                        <label for="beds-s-za" class="sort-btn">Name Z to A</label>
-                        <label for="beds-s-new" class="sort-btn">Newest</label>
-                    </div>
-                </div>
-                <div class="design-grid">
-                <article class="design" data-tag="double" style="--az:3;--za:6;--new:1">
-                    <label for="beds-v-1" class="design-open">
-                        <div class="design-img"><img src="assets/bed 1.jpg" alt="Double Size Bed 1"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Double Size</p>
-                            <h3>Double Size Bed 1</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="double" style="--az:4;--za:5;--new:2">
-                    <label for="beds-v-2" class="design-open">
-                        <div class="design-img"><img src="assets/bed 3.jpg" alt="Double Size Bed 2"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Double Size</p>
-                            <h3>Double Size Bed 2</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="double" style="--az:5;--za:4;--new:3">
-                    <label for="beds-v-3" class="design-open">
-                        <div class="design-img"><img src="assets/bed 5.jpg" alt="Double Size Bed 3"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Double Size</p>
-                            <h3>Double Size Bed 3</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="single" style="--az:7;--za:2;--new:5">
-                    <label for="beds-v-5" class="design-open">
-                        <div class="design-img"><img src="assets/bed 2.jpg" alt="Single Size Bed 1"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Single Size</p>
-                            <h3>Single Size Bed 1</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="single" style="--az:8;--za:1;--new:6">
-                    <label for="beds-v-6" class="design-open">
-                        <div class="design-img"><img src="assets/bed 4.jpg" alt="Single Size Bed 2"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Single Size</p>
-                            <h3>Single Size Bed 2</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="deck" style="--az:1;--za:8;--new:7">
-                    <label for="beds-v-7" class="design-open">
-                        <div class="design-img"><img src="assets/bed 8.jpg" alt="Double Deck Bed 1"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Double Deck</p>
-                            <h3>Double Deck Bed 1</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="deck" style="--az:2;--za:7;--new:8">
-                    <label for="beds-v-8" class="design-open">
-                        <div class="design-img"><img src="assets/bed 6.jpg" alt="Double Deck Bed 2"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Double Deck</p>
-                            <h3>Double Deck Bed 2</h3>
-                        </div>
-                    </label>
-                </article>
-                </div>
-            </div>
-            <!-- Image viewer popups (one per product, prev/next arrows) -->
-            <div class="sub-viewer">
-                <div class="viewer-item vi-1">
-                    <label for="beds-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="beds-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="beds-v-8" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/bed 1.jpg" alt="Double Size Bed 1">
-                            <figcaption>
-                                <p class="design-cat">Beds &middot; Double Size</p>
-                                <h3>Double Size Bed 1</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="beds-v-2" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-2">
-                    <label for="beds-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="beds-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="beds-v-1" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/bed 3.jpg" alt="Double Size Bed 2">
-                            <figcaption>
-                                <p class="design-cat">Beds &middot; Double Size</p>
-                                <h3>Double Size Bed 2</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="beds-v-3" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-3">
-                    <label for="beds-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="beds-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="beds-v-2" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/bed 5.jpg" alt="Double Size Bed 3">
-                            <figcaption>
-                                <p class="design-cat">Beds &middot; Double Size</p>
-                                <h3>Double Size Bed 3</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="beds-v-5" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-5">
-                    <label for="beds-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="beds-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="beds-v-3" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/bed 2.jpg" alt="Single Size Bed 1">
-                            <figcaption>
-                                <p class="design-cat">Beds &middot; Single Size</p>
-                                <h3>Single Size Bed 1</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="beds-v-6" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-6">
-                    <label for="beds-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="beds-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="beds-v-5" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/bed 4.jpg" alt="Single Size Bed 2">
-                            <figcaption>
-                                <p class="design-cat">Beds &middot; Single Size</p>
-                                <h3>Single Size Bed 2</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="beds-v-7" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-7">
-                    <label for="beds-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="beds-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="beds-v-6" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/bed 8.jpg" alt="Double Deck Bed 1">
-                            <figcaption>
-                                <p class="design-cat">Beds &middot; Double Deck</p>
-                                <h3>Double Deck Bed 1</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="beds-v-8" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-8">
-                    <label for="beds-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="beds-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="beds-v-7" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/bed 6.jpg" alt="Double Deck Bed 2">
-                            <figcaption>
-                                <p class="design-cat">Beds &middot; Double Deck</p>
-                                <h3>Double Deck Bed 2</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="beds-v-1" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= DINING ================= -->
-        <div class="sub sub-dining">
-            <!-- Hidden radios: filter, sort and image-viewer state -->
-            <input type="radio" name="dining-filter" id="dining-f-all" class="ctl" checked>
-            <input type="radio" name="dining-filter" id="dining-f-four" class="ctl">
-            <input type="radio" name="dining-filter" id="dining-f-six" class="ctl">
-            <input type="radio" name="dining-filter" id="dining-f-table" class="ctl">
-            <input type="radio" name="dining-sort" id="dining-s-az" class="ctl" checked>
-            <input type="radio" name="dining-sort" id="dining-s-za" class="ctl">
-            <input type="radio" name="dining-sort" id="dining-s-new" class="ctl">
-            <input type="radio" name="dining-view" id="dining-v-none" class="ctl" checked>
-            <input type="radio" name="dining-view" id="dining-v-1" class="ctl">
-            <input type="radio" name="dining-view" id="dining-v-2" class="ctl">
-            <input type="radio" name="dining-view" id="dining-v-3" class="ctl">
-            <input type="radio" name="dining-view" id="dining-v-4" class="ctl">
-            <input type="radio" name="dining-view" id="dining-v-5" class="ctl">
-            <input type="radio" name="dining-view" id="dining-v-6" class="ctl">
-            <input type="radio" name="dining-view" id="dining-v-7" class="ctl">
-            <input type="radio" name="dining-view" id="dining-v-8" class="ctl">
-            <!-- Title bar + back button -->
-            <header class="sub-head">
-                <h2>Dining</h2>
-                <label for="cat-none" class="sub-close">&larr; Back to catalog</label>
-            </header>
-            <!-- Filter/sort buttons + product grid -->
-            <div class="sub-body">
-                <div class="shop-toolbar">
-                    <div class="filters">
-                        <label for="dining-f-all" class="filter-btn">All</label>
-                        <label for="dining-f-four" class="filter-btn">4-Seater</label>
-                        <label for="dining-f-six" class="filter-btn">6-Seater</label>
-                        <label for="dining-f-table" class="filter-btn">Table</label>
-                    </div>
-                    <div class="sort-group">
-                        <span>Sort by</span>
-                        <label for="dining-s-az" class="sort-btn">Name A to Z</label>
-                        <label for="dining-s-za" class="sort-btn">Name Z to A</label>
-                        <label for="dining-s-new" class="sort-btn">Newest</label>
-                    </div>
-                </div>
-                <div class="design-grid">
-                <article class="design" data-tag="four" style="--az:1;--za:8;--new:1">
-                    <label for="dining-v-1" class="design-open">
-                        <div class="design-img"><img src="assets/dining 1.jpg" alt="4-Seater Dining Set 1"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">4-Seater</p>
-                            <h3>4-Seater Dining Set 1</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="four" style="--az:2;--za:7;--new:2">
-                    <label for="dining-v-2" class="design-open">
-                        <div class="design-img"><img src="assets/dining 2.jpg" alt="4-Seater Dining Set 2"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">4-Seater</p>
-                            <h3>4-Seater Dining Set 2</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="six" style="--az:3;--za:6;--new:3">
-                    <label for="dining-v-3" class="design-open">
-                        <div class="design-img"><img src="assets/dining 3.jpg" alt="6-Seater Dining Set 1"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">6-Seater</p>
-                            <h3>6-Seater Dining Set 1</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="table" style="--az:4;--za:5;--new:4">
-                    <label for="dining-v-4" class="design-open">
-                        <div class="design-img"><img src="assets/table 1.jpg" alt="Dining Table 1"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Table</p>
-                            <h3>Study Table</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="table" style="--az:5;--za:4;--new:5">
-                    <label for="dining-v-5" class="design-open">
-                        <div class="design-img"><img src="assets/table 2.jpg" alt="Dining Table 2"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Table</p>
-                            <h3>Table 1</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="table" style="--az:6;--za:3;--new:6">
-                    <label for="dining-v-6" class="design-open">
-                        <div class="design-img"><img src="assets/table 3.jpg" alt="Dining Table 3"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Table</p>
-                            <h3>Table 2</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="table" style="--az:7;--za:2;--new:7">
-                    <label for="dining-v-7" class="design-open">
-                        <div class="design-img"><img src="assets/table 4.jpg" alt="Dining Table 4"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Table</p>
-                            <h3>Table 3</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="table" style="--az:8;--za:1;--new:8">
-                    <label for="dining-v-8" class="design-open">
-                        <div class="design-img"><img src="assets/table 5.jpg" alt="Dining Table 5"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Table</p>
-                            <h3>Table 4</h3>
-                        </div>
-                    </label>
-                </article>
-                </div>
-            </div>
-            <!-- Image viewer popups (one per product, prev/next arrows) -->
-            <div class="sub-viewer">
-                <div class="viewer-item vi-1">
-                    <label for="dining-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="dining-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="dining-v-8" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/dining 1.jpg" alt="4-Seater Dining Set 1">
-                            <figcaption>
-                                <p class="design-cat">Dining &middot; 4-Seater</p>
-                                <h3>4-Seater Dining Set 1</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="dining-v-2" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-2">
-                    <label for="dining-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="dining-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="dining-v-1" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/dining 2.jpg" alt="4-Seater Dining Set 2">
-                            <figcaption>
-                                <p class="design-cat">Dining &middot; 4-Seater</p>
-                                <h3>4-Seater Dining Set 2</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="dining-v-3" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-3">
-                    <label for="dining-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="dining-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="dining-v-2" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/dining 3.jpg" alt="6-Seater Dining Set 1">
-                            <figcaption>
-                                <p class="design-cat">Dining &middot; 6-Seater</p>
-                                <h3>6-Seater Dining Set 1</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="dining-v-4" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-4">
-                    <label for="dining-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="dining-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="dining-v-3" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/table 1.jpg" alt="Dining Table 1">
-                            <figcaption>
-                                <p class="design-cat">Dining &middot; Table</p>
-                                <h3>Study Table</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="dining-v-5" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-5">
-                    <label for="dining-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="dining-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="dining-v-4" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/table 2.jpg" alt="Dining Table 2">
-                            <figcaption>
-                                <p class="design-cat">Dining &middot; Table</p>
-                                <h3>Table 1</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="dining-v-6" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-6">
-                    <label for="dining-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="dining-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="dining-v-5" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/table 3.jpg" alt="Dining Table 3">
-                            <figcaption>
-                                <p class="design-cat">Dining &middot; Table</p>
-                                <h3>Table 2</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="dining-v-7" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-7">
-                    <label for="dining-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="dining-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="dining-v-6" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/table 4.jpg" alt="Dining Table 4">
-                            <figcaption>
-                                <p class="design-cat">Dining &middot; Table</p>
-                                <h3>Table 3</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="dining-v-8" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-8">
-                    <label for="dining-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="dining-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="dining-v-7" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/table 5.jpg" alt="Dining Table 5">
-                            <figcaption>
-                                <p class="design-cat">Dining &middot; Table</p>
-                                <h3>Table 4</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="dining-v-1" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= SEATING ================= -->
-        <div class="sub sub-seating">
-            <!-- Hidden radios: filter, sort and image-viewer state -->
-            <input type="radio" name="seating-filter" id="seating-f-all" class="ctl" checked>
-            <input type="radio" name="seating-filter" id="seating-f-normal" class="ctl">
-            <input type="radio" name="seating-filter" id="seating-f-high" class="ctl">
-            <input type="radio" name="seating-sort" id="seating-s-az" class="ctl" checked>
-            <input type="radio" name="seating-sort" id="seating-s-za" class="ctl">
-            <input type="radio" name="seating-sort" id="seating-s-new" class="ctl">
-            <input type="radio" name="seating-view" id="seating-v-none" class="ctl" checked>
-            <input type="radio" name="seating-view" id="seating-v-1" class="ctl">
-            <input type="radio" name="seating-view" id="seating-v-2" class="ctl">
-            <input type="radio" name="seating-view" id="seating-v-3" class="ctl">
-            <!-- Title bar + back button -->
-            <header class="sub-head">
-                <h2>Seating</h2>
-                <label for="cat-none" class="sub-close">&larr; Back to catalog</label>
-            </header>
-            <!-- Filter/sort buttons + product grid -->
-            <div class="sub-body">
-                <div class="shop-toolbar">
-                    <div class="filters">
-                        <label for="seating-f-all" class="filter-btn">All</label>
-                        <label for="seating-f-normal" class="filter-btn">Normal Chair</label>
-                        <label for="seating-f-high" class="filter-btn">High Chair</label>
-                    </div>
-                    <div class="sort-group">
-                        <span>Sort by</span>
-                        <label for="seating-s-az" class="sort-btn">Name A to Z</label>
-                        <label for="seating-s-za" class="sort-btn">Name Z to A</label>
-                        <label for="seating-s-new" class="sort-btn">Newest</label>
-                    </div>
-                </div>
-                <div class="design-grid">
-                <article class="design" data-tag="normal" style="--az:2;--za:2;--new:1">
-                    <label for="seating-v-1" class="design-open">
-                        <div class="design-img"><img src="assets/seat 1.jpg" alt="Normal Chair 1"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Normal Chair</p>
-                            <h3>Chair</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="normal" style="--az:3;--za:1;--new:2">
-                    <label for="seating-v-2" class="design-open">
-                        <div class="design-img"><img src="assets/seat 2.jpg" alt="Normal Chair 2"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Normal Chair</p>
-                            <h3>Chair</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="high" style="--az:1;--za:3;--new:3">
-                    <label for="seating-v-3" class="design-open">
-                        <div class="design-img"><img src="assets/seat 3.jpg" alt="High Chair 1"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">High Chair</p>
-                            <h3>High Chair</h3>
-                        </div>
-                    </label>
-                </article>
-                </div>
-            </div>
-            <!-- Image viewer popups (one per product, prev/next arrows) -->
-            <div class="sub-viewer">
-                <div class="viewer-item vi-1">
-                    <label for="seating-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="seating-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="seating-v-3" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/seat 1.jpg" alt="Normal Chair 1">
-                            <figcaption>
-                                <p class="design-cat">Seating &middot; Normal Chair</p>
-                                <h3>Chair</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="seating-v-2" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-2">
-                    <label for="seating-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="seating-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="seating-v-1" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/seat 2.jpg" alt="Normal Chair 2">
-                            <figcaption>
-                                <p class="design-cat">Seating &middot; Normal Chair</p>
-                                <h3>Chair</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="seating-v-3" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-3">
-                    <label for="seating-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="seating-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="seating-v-2" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/seat 3.jpg" alt="High Chair 1">
-                            <figcaption>
-                                <p class="design-cat">Seating &middot; High Chair</p>
-                                <h3>High Chair</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="seating-v-1" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= SALA SET ================= -->
-        <div class="sub sub-sala">
-            <!-- Hidden radios: filter, sort and image-viewer state -->
-            <input type="radio" name="sala-filter" id="sala-f-all" class="ctl" checked>
-            <input type="radio" name="sala-filter" id="sala-f-set" class="ctl">
-            <input type="radio" name="sala-sort" id="sala-s-az" class="ctl" checked>
-            <input type="radio" name="sala-sort" id="sala-s-za" class="ctl">
-            <input type="radio" name="sala-sort" id="sala-s-new" class="ctl">
-            <input type="radio" name="sala-view" id="sala-v-none" class="ctl" checked>
-            <input type="radio" name="sala-view" id="sala-v-1" class="ctl">
-            <input type="radio" name="sala-view" id="sala-v-2" class="ctl">
-            <!-- Title bar + back button -->
-            <header class="sub-head">
-                <h2>Sala Set</h2>
-                <label for="cat-none" class="sub-close">&larr; Back to catalog</label>
-            </header>
-            <!-- Filter/sort buttons + product grid -->
-            <div class="sub-body">
-                <div class="shop-toolbar">
-                    <div class="filters">
-                        <label for="sala-f-all" class="filter-btn">All</label>
-                        <label for="sala-f-set" class="filter-btn">Sala Set</label>
-                    </div>
-                    <div class="sort-group">
-                        <span>Sort by</span>
-                        <label for="sala-s-az" class="sort-btn">Name A to Z</label>
-                        <label for="sala-s-za" class="sort-btn">Name Z to A</label>
-                        <label for="sala-s-new" class="sort-btn">Newest</label>
-                    </div>
-                </div>
-                <div class="design-grid">
-                <article class="design" data-tag="set" style="--az:1;--za:2;--new:1">
-                    <label for="sala-v-1" class="design-open">
-                        <div class="design-img"><img src="assets/sala 1.jpg" alt="Sala Set 1"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Sala Set</p>
-                            <h3>Sala Set 1</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="set" style="--az:2;--za:1;--new:2">
-                    <label for="sala-v-2" class="design-open">
-                        <div class="design-img"><img src="assets/sala 2.jpg" alt="Sala Set 2"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Sala Set</p>
-                            <h3>Sala Set 2</h3>
-                        </div>
-                    </label>
-                </article>
-                </div>
-            </div>
-            <!-- Image viewer popups (one per product, prev/next arrows) -->
-            <div class="sub-viewer">
-                <div class="viewer-item vi-1">
-                    <label for="sala-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="sala-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="sala-v-2" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/sala 1.jpg" alt="Sala Set 1">
-                            <figcaption>
-                                <p class="design-cat">Sala Set &middot; Sala Set</p>
-                                <h3>Sala Set 1</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="sala-v-2" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-2">
-                    <label for="sala-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="sala-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="sala-v-1" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/sala 2.jpg" alt="Sala Set 2">
-                            <figcaption>
-                                <p class="design-cat">Sala Set &middot; Sala Set</p>
-                                <h3>Sala Set 2</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="sala-v-1" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= CABINET ================= -->
-        <div class="sub sub-storage">
-            <!-- Hidden radios: filter, sort and image-viewer state -->
-            <input type="radio" name="storage-filter" id="storage-f-all" class="ctl" checked>
-            <input type="radio" name="storage-filter" id="storage-f-closet" class="ctl">
-            <input type="radio" name="storage-filter" id="storage-f-hanging" class="ctl">
-            <input type="radio" name="storage-filter" id="storage-f-china" class="ctl">
-            <input type="radio" name="storage-sort" id="storage-s-az" class="ctl" checked>
-            <input type="radio" name="storage-sort" id="storage-s-za" class="ctl">
-            <input type="radio" name="storage-sort" id="storage-s-new" class="ctl">
-            <input type="radio" name="storage-view" id="storage-v-none" class="ctl" checked>
-            <input type="radio" name="storage-view" id="storage-v-1" class="ctl">
-            <input type="radio" name="storage-view" id="storage-v-2" class="ctl">
-            <input type="radio" name="storage-view" id="storage-v-3" class="ctl">
-            <input type="radio" name="storage-view" id="storage-v-4" class="ctl">
-            <input type="radio" name="storage-view" id="storage-v-5" class="ctl">
-            <input type="radio" name="storage-view" id="storage-v-6" class="ctl">
-            <input type="radio" name="storage-view" id="storage-v-7" class="ctl">
-            <input type="radio" name="storage-view" id="storage-v-8" class="ctl">
-            <input type="radio" name="storage-view" id="storage-v-9" class="ctl">
-            <input type="radio" name="storage-view" id="storage-v-10" class="ctl">
-            <!-- Title bar + back button -->
-            <header class="sub-head">
-                <h2>Cabinet</h2>
-                <label for="cat-none" class="sub-close">&larr; Back to catalog</label>
-            </header>
-            <!-- Filter/sort buttons + product grid -->
-            <div class="sub-body">
-                <div class="shop-toolbar">
-                    <div class="filters">
-                        <label for="storage-f-all" class="filter-btn">All</label>
-                        <label for="storage-f-closet" class="filter-btn">Closet</label>
-                        <label for="storage-f-hanging" class="filter-btn">Hanging Cabinet</label>
-                        <label for="storage-f-china" class="filter-btn">China Ware</label>
-                    </div>
-                    <div class="sort-group">
-                        <span>Sort by</span>
-                        <label for="storage-s-az" class="sort-btn">Name A to Z</label>
-                        <label for="storage-s-za" class="sort-btn">Name Z to A</label>
-                        <label for="storage-s-new" class="sort-btn">Newest</label>
-                    </div>
-                </div>
-                <div class="design-grid">
-                <article class="design" data-tag="closet" style="--az:2;--za:9;--new:1">
-                    <label for="storage-v-1" class="design-open">
-                        <div class="design-img"><img src="assets/cabinet 1.jpg" alt="Closet 1"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Closet</p>
-                            <h3>Closet 1</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="closet" style="--az:3;--za:8;--new:2">
-                    <label for="storage-v-2" class="design-open">
-                        <div class="design-img"><img src="assets/cabinet 2.jpg" alt="Closet 2"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Closet</p>
-                            <h3>Closet 2</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="closet" style="--az:4;--za:7;--new:3">
-                    <label for="storage-v-3" class="design-open">
-                        <div class="design-img"><img src="assets/cabinet 3.jpg" alt="Closet 3"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Closet</p>
-                            <h3>Closet 3</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="closet" style="--az:5;--za:6;--new:4">
-                    <label for="storage-v-4" class="design-open">
-                        <div class="design-img"><img src="assets/cabinet 8.jpg" alt="Closet 4"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Closet</p>
-                            <h3>Closet 4</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="closet" style="--az:6;--za:5;--new:5">
-                    <label for="storage-v-5" class="design-open">
-                        <div class="design-img"><img src="assets/cabinet 9.jpg" alt="Closet 5"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Closet</p>
-                            <h3>Closet 5</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="closet" style="--az:7;--za:4;--new:6">
-                    <label for="storage-v-6" class="design-open">
-                        <div class="design-img"><img src="assets/cabinet 10.jpg" alt="Closet 6"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Closet</p>
-                            <h3>Closet 6</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="closet" style="--az:8;--za:3;--new:7">
-                    <label for="storage-v-7" class="design-open">
-                        <div class="design-img"><img src="assets/cabinet 11.jpg" alt="Closet 7"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Closet</p>
-                            <h3>Closet 7</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="closet" style="--az:9;--za:2;--new:8">
-                    <label for="storage-v-8" class="design-open">
-                        <div class="design-img"><img src="assets/cabinet 7.jpg" alt="Closet 8"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Closet</p>
-                            <h3>Closet 8</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="hanging" style="--az:10;--za:1;--new:9">
-                    <label for="storage-v-9" class="design-open">
-                        <div class="design-img"><img src="assets/cabinet 4.jpg" alt="Hanging Cabinet 1"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">Hanging Cabinet</p>
-                            <h3>Hanging Cabinet</h3>
-                        </div>
-                    </label>
-                </article>
-                <article class="design" data-tag="china" style="--az:1;--za:10;--new:10">
-                    <label for="storage-v-10" class="design-open">
-                        <div class="design-img"><img src="assets/cabinet 6.jpg" alt="China Ware 1"></div>
-                        <div class="design-meta">
-                            <p class="design-cat">China Ware</p>
-                            <h3>China Ware</h3>
-                        </div>
-                    </label>
-                </article>
-                </div>
-            </div>
-            <!-- Image viewer popups (one per product, prev/next arrows) -->
-            <div class="sub-viewer">
-                <div class="viewer-item vi-1">
-                    <label for="storage-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="storage-v-10" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/cabinet 1.jpg" alt="Closet 1">
-                            <figcaption>
-                                <p class="design-cat">Cabinet &middot; Closet</p>
-                                <h3>Closet 1</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="storage-v-2" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-2">
-                    <label for="storage-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="storage-v-1" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/cabinet 2.jpg" alt="Closet 2">
-                            <figcaption>
-                                <p class="design-cat">Cabinet &middot; Closet</p>
-                                <h3>Closet 2</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="storage-v-3" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-3">
-                    <label for="storage-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="storage-v-2" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/cabinet 3.jpg" alt="Closet 3">
-                            <figcaption>
-                                <p class="design-cat">Cabinet &middot; Closet</p>
-                                <h3>Closet 3</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="storage-v-4" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-4">
-                    <label for="storage-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="storage-v-3" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/cabinet 8.jpg" alt="Closet 4">
-                            <figcaption>
-                                <p class="design-cat">Cabinet &middot; Closet</p>
-                                <h3>Closet 4</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="storage-v-5" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-5">
-                    <label for="storage-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="storage-v-4" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/cabinet 9.jpg" alt="Closet 5">
-                            <figcaption>
-                                <p class="design-cat">Cabinet &middot; Closet</p>
-                                <h3>Closet 5</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="storage-v-6" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-6">
-                    <label for="storage-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="storage-v-5" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/cabinet 10.jpg" alt="Closet 6">
-                            <figcaption>
-                                <p class="design-cat">Cabinet &middot; Closet</p>
-                                <h3>Closet 6</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="storage-v-7" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-7">
-                    <label for="storage-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="storage-v-6" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/cabinet 11.jpg" alt="Closet 7">
-                            <figcaption>
-                                <p class="design-cat">Cabinet &middot; Closet</p>
-                                <h3>Closet 7</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="storage-v-8" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-8">
-                    <label for="storage-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="storage-v-7" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/cabinet 7.jpg" alt="Closet 8">
-                            <figcaption>
-                                <p class="design-cat">Cabinet &middot; Closet</p>
-                                <h3>Closet 8</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="storage-v-9" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-9">
-                    <label for="storage-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="storage-v-8" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/cabinet 4.jpg" alt="Hanging Cabinet 1">
-                            <figcaption>
-                                <p class="design-cat">Cabinet &middot; Hanging Cabinet</p>
-                                <h3>Hanging Cabinet</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="storage-v-10" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-                <div class="viewer-item vi-10">
-                    <label for="storage-v-none" class="viewer-backdrop"></label>
-                    <div class="viewer-box">
-                        <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
-                        <label for="storage-v-9" class="viewer-nav viewer-prev" aria-label="Previous">&#8249;</label>
-                        <figure class="viewer-figure">
-                            <img src="assets/cabinet 6.jpg" alt="China Ware 1">
-                            <figcaption>
-                                <p class="design-cat">Cabinet &middot; China Ware</p>
-                                <h3>China Ware</h3>
-                                <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer" class="viewer-inquire">Inquire about this piece</a>
-                            </figcaption>
-                        </figure>
-                        <label for="storage-v-1" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- ============================================================
-     9. VISIT US + MAP   (#visit)
-     Styles: style.css, section 9
-     ============================================================ -->
-
-<section class="visit" id="visit">
-    <div class="visit-info">
-        <span class="visit-eyebrow">Showroom &amp; Workshop</span>
-        <h2>Visit our shop</h2>
-        <p class="visit-lead">Stop by to inspect our wood finishes, discuss custom dimensions, or browse pieces in progress.</p>
-
-        <dl class="visit-ledger">
-            <div>
-                <dt>Location</dt>
-                <dd>Barangay 7, Purok 4, Sayre Highway<br>Malaybalay City, Bukidnon</dd>
-            </div>
-            <div>
-                <dt>Workshop Hours</dt>
-                <dd>Monday &ndash; Saturday, 8:00 AM &ndash; 5:00 PM<br>Walk-ins &amp; consultations welcome</dd>
-            </div>
-            <div>
-                <dt>Direct Inquiry</dt>
-                <dd><a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer">Facebook: E. Palado Furniture Shop</a></dd>
-            </div>
-        </dl>
-
-        <div class="visit-actions">
-            <a href="https://maps.google.com/?q=E.+Palado+Furniture+Shop,+Malaybalay,+Bukidnon" target="_blank" rel="noopener noreferrer" class="link-btn">Get directions</a>
-        </div>
-    </div>
-
-    <div class="visit-media">
-        <figure class="visit-photo">
-            <img src="assets/shop image.jpg" alt="E. Palado Furniture Shop">
-        </figure>
-        <div class="visit-map">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d246.8479729228967!2d125.13022510682808!3d8.145427178124445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32ffaa21a7d3d0c5%3A0xdc42033061edbcb2!2sE.%20Palado%20Furniture%20Shop!5e0!3m2!1sen!2sph!4v1795718204487!5m2!1sen!2sph"
-                title="Map location of E. Palado Furniture Shop" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-        </div>
-    </div>
-</section>
-
-</main>
-
-<!-- ============================================================
-     10. FOOTER   (.footer)
-     Styles: style.css, section 10
-     ============================================================ -->
-
-<footer class="footer">
-    <div class="footer-inner">
-        <div>
-            <h4>E. Palado Furniture Shop</h4>
-            <p>Handcrafted wooden beds, dining tables, chairs, sala sets, and custom cabinetry built in Malaybalay City, Bukidnon.</p>
-        </div>
-        <div>
-            <h4>Explore</h4>
+    
+    <header class="site-header">
+        <a href="#home" class="logo"><img src="assets/download.png" alt="E. Palado Furniture"></a>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+        <label for="menu-toggle" class="menu-button" aria-hidden="true"><span></span><span></span><span></span></label>
+        <nav class="menu">
             <ul>
                 <li><a href="#home">Home</a></li>
                 <li><a href="#collection">Furniture</a></li>
@@ -1381,14 +29,1413 @@
                 <li><a href="#catalogs">Catalogs</a></li>
                 <li><a href="#visit">Visit</a></li>
             </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+            <img src="assets/1st section.jpg" alt="Handcrafted wooden furniture">
+            <div class="hero-text">
+                <h1>Made for Your Home, Crafted for Your Style.</h1>
+                <p>Beds, tables, chairs and custom pieces built to fit your home.</p>
+                <a href="#collection" class="link-btn">View furniture</a>
+            </div>
+        </section>
+
+        <section class="statement">
+            <p>Every Piece Begins with a Plank of Wood and a Conversation.</p>
+
+            <input type="checkbox" id="story-toggle" class="story-toggle" aria-hidden="true">
+            <label for="story-toggle" class="story-button">Read Our Story</label>
+
+            <label for="story-toggle" class="story-backdrop" aria-label="Close story"></label>
+            <div class="story-dialog" role="dialog" aria-modal="true" aria-labelledby="story-title">
+
+                <header class="story-header">
+                    <span class="story-brand">E. Palado Furniture</span>
+                    <label for="story-toggle" class="story-close" aria-label="Close">&times;</label>
+                </header>
+
+                <div class="story-page">
+
+                    <section class="story-intro">
+                        <span class="story-eyebrow">The E. Palado Story</span>
+                        <h2 id="story-title">Honest Wood, Careful Hands, <em>Furniture Made for Your Home</em></h2>
+                        <p>E. Palado Furniture is a family-owned furniture business in Malaybalay City, Bukidnon,
+                            founded by Espirato Palado Sr. and passed down to the next generation, Espirato Palado Jr.
+                            Built on a foundation of hard work, dedication, and craftsmanship, the business continues to
+                            carry the family legacy of creating quality wooden furniture and customized designs for
+                            local customers.</p>
+                        <p>Every piece begins with a plank of wood and a conversation. Guided by the skills and
+                            knowledge passed down from father to son, we listen to our customers and carefully turn
+                            their ideas into furniture made with patience and attention to detail. More than just a
+                            business, E. Palado Furniture represents a family tradition one that continues to grow with
+                            every generation and lives on through every piece we create.</p>
+                    </section>
+
+                    <section class="story-duo">
+                        <figure>
+                            <img src="assets\father.jpg" alt="E. Palado Furniture Shop">
+                            <figcaption>Espirato Palado Sr.</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets\brother.jpg" alt="Handmade wooden bed">
+                            <figcaption>Espirato Palado Jr.</figcaption>
+                        </figure>
+                    </section>
+
+                    <section class="story-split story-band">
+                        <div class="story-split-text">
+                            <span class="story-eyebrow">Our Craft</span>
+                            <h2>How Every Piece <em>Comes to Life</em></h2>
+                            <p>Each piece is built and finished in our own shop, shaped by the size of your space, the
+                                wood you choose, and the style you have in mind.</p>
+                            <ol class="story-steps">
+                                <li><b>01</b><span>Tell us what you need and the space it is for.</span></li>
+                                <li><b>02</b><span>We agree on the size, wood and style together.</span></li>
+                                <li><b>03</b><span>Your piece is built and finished by hand in our shop.</span></li>
+                                <li><b>04</b><span>We check every detail before it goes home with you.</span></li>
+                            </ol>
+                        </div>
+                        <div class="story-split-media">
+                            <img src="assets\xandering.jpg" alt="Handmade wooden chairs">
+                        </div>
+                    </section>
+
+                    <section class="story-split reverse">
+                        <div class="story-split-text">
+                            <span class="story-eyebrow">Beyond New Furniture</span>
+                            <h2>Built to Be <em>Lived In</em></h2>
+                            <p>We build beds, dining tables, chairs, sala sets and cabinets for homes. We also repair,
+                                refinish and custom-build for offices, cafes and local shops.</p>
+                            <p>Bring a photo or a sketch and we will build it to fit your space.</p>
+                        </div>
+                        <div class="story-split-media">
+                            <img src="assets\sketch.jpg" alt="Wooden sala set">
+                        </div>
+                    </section>
+
+                    <section class="story-values">
+                        <span class="story-eyebrow">Our Principles</span>
+                        <h2>Built on <em>values we keep</em></h2>
+                        <div class="story-values-grid">
+                            <article class="value-card">
+                                <img src="assets\wooden bed.jpg" alt="Handmade wooden cabinet">
+                                <div class="value-body">
+                                    <span class="value-no">01</span>
+                                    <h3>Our Craft</h3>
+                                    <p>Solid frames, careful joinery and hand finishing, so every piece is built to last
+                                        for years.</p>
+                                </div>
+                            </article>
+                            <article class="value-card">
+                                <img src="assets\sketch2.jpg" alt="Wooden dining table">
+                                <div class="value-body">
+                                    <span class="value-no">02</span>
+                                    <h3>Our Promise</h3>
+                                    <p>We agree on the size, wood and style with you first, and we check every detail
+                                        before your piece goes home.</p>
+                                </div>
+                            </article>
+                            <article class="value-card">
+                                <img src="assets\shop1.jpg" alt="E. Palado Furniture Shop">
+                                <div class="value-body">
+                                    <span class="value-no">03</span>
+                                    <h3>Our Community</h3>
+                                    <p>Proudly made in Malaybalay City for local families, offices and shops who want
+                                        furniture built close to home.</p>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="story-cta">
+                        <span class="story-eyebrow">Visit or Message Us</span>
+                        <h2>Let's Build <em>Yours</em></h2>
+                        <p>Visit our shop in Malaybalay City to see our work and talk about the piece you have in mind.
+                        </p>
+                        <div class="story-cta-actions">
+                            <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                rel="noopener noreferrer" class="link-btn">Message us on Facebook</a>
+                            <label for="story-toggle" class="story-done">Back to website</label>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="collection" id="collection">
+
+            <article class="feature">
+                <div class="feature-photos">
+                    <img src="assets/wooden bed.jpg" alt="Wooden bed">
+                </div>
+                <div class="feature-text">
+                    <h2>Wooden Beds</h2>
+                    <p>Solid frames and headboards in the wood and size you choose.</p>
+                    <a href="#catalogs" class="link-btn">View bed catalog</a>
+                </div>
+            </article>
+
+            <article class="feature reverse">
+                <img src="assets/dining table.jpg" alt="Dining table">
+                <div class="feature-text">
+                    <h2>Dining Tables</h2>
+                    <p>Tables for the family meal, built to last for years.</p>
+                    <a href="#catalogs" class="link-btn">View dining catalog</a>
+                </div>
+            </article>
+
+            <article class="feature">
+                <img src="assets/chair.jpg" alt="Wooden chairs">
+                <div class="feature-text">
+                    <h2>Chairs and Seating</h2>
+                    <p>Sturdy chairs and benches finished by hand.</p>
+                    <a href="#catalogs" class="link-btn">View seating catalog</a>
+                </div>
+            </article>
+
+            <article class="feature reverse">
+                <img src="assets/sala 1.jpg" alt="Sala set">
+                <div class="feature-text">
+                    <h2>Sala Sets</h2>
+                    <p>Comfortable wooden living room sets crafted for gathering and everyday relaxation.</p>
+                    <a href="#catalogs" class="link-btn">View all catalogs</a>
+                </div>
+            </article>
+
+            <article class="feature">
+                <img src="assets/cabinet.jpg" alt="Cabinet">
+                <div class="feature-text">
+                    <h2>Cabinets</h2>
+                    <p>Beautifully crafted cabinets that bring style and organization to your home.</p>
+                    <a href="#catalogs" class="link-btn">View all catalogs</a>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="services" id="services">
+            <h2>Beyond New Furniture</h2>
+            <div class="services-grid">
+                <div>
+                    <h3>Repair and restoration</h3>
+                    <p>Fix loose joints, broken parts, and worn frames so well-loved pieces feel sturdy again.</p>
+                </div>
+                <div>
+                    <h3>Refinishing</h3>
+                    <p>Sand, stain, and seal older wood surfaces to bring back their natural grain and warm luster.</p>
+                </div>
+                <div>
+                    <h3>Commercial and on-site work</h3>
+                    <p>Built-in cabinetry, counters, and durable seating tailored for offices, cafes, and local shops.
+                    </p>
+                </div>
+                <div>
+                    <h3>Custom fabrication</h3>
+                    <p>One-of-a-kind pieces built from your measurements, photos, or sketches to match your home.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="process">
+            <h2>From Your Idea to Your Home</h2>
+            <ol class="process-list">
+                <li><span>1</span>
+                    <h3>Share your idea</h3>
+                    <p>Tell us what you need and the space it is for.</p>
+                </li>
+                <li><span>2</span>
+                    <h3>Plan the design</h3>
+                    <p>We agree on the size, wood and style together.</p>
+                </li>
+                <li><span>3</span>
+                    <h3>Built by hand</h3>
+                    <p>Your piece is built and finished in our shop.</p>
+                </li>
+                <li><span>4</span>
+                    <h3>Ready for home</h3>
+                    <p>We check every detail before it goes with you.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="catalogs" id="catalogs">
+            <div class="catalogs-head">
+                <h2>Our catalog</h2>
+                <p>Choose a collection to browse its pieces. Click any piece to view it larger.</p>
+            </div>
+
+            <input type="radio" name="catopen" id="cat-none" class="ctl" checked>
+            <input type="radio" name="catopen" id="cat-beds" class="ctl">
+            <input type="radio" name="catopen" id="cat-dining" class="ctl">
+            <input type="radio" name="catopen" id="cat-seating" class="ctl">
+            <input type="radio" name="catopen" id="cat-sala" class="ctl">
+            <input type="radio" name="catopen" id="cat-storage" class="ctl">
+
+            <div class="catalog-grid">
+                <label for="cat-beds" class="catalog-card">
+                    <img class="cover" src="assets/bed 8.jpg" alt="Beds collection">
+                    <h3>Beds collection</h3>
+                    <span class="link-btn">View designs</span>
+                </label>
+                <label for="cat-dining" class="catalog-card">
+                    <img class="cover" src="assets/dining 2.jpg" alt="Dining collection">
+                    <h3>Dining collection</h3>
+                    <span class="link-btn">View designs</span>
+                </label>
+                <label for="cat-seating" class="catalog-card">
+                    <img class="cover" src="assets/seat 1.jpg" alt="Seating collection">
+                    <h3>Seating collection</h3>
+                    <span class="link-btn">View designs</span>
+                </label>
+                <label for="cat-sala" class="catalog-card">
+                    <img class="cover" src="assets/sala 1.jpg" alt="Sala Set collection">
+                    <h3>Sala Set collection</h3>
+                    <span class="link-btn">View designs</span>
+                </label>
+                <label for="cat-storage" class="catalog-card">
+                    <img class="cover" src="assets/cabinet 8.jpg" alt="Cabinet collection">
+                    <h3>Cabinet collection</h3>
+                    <span class="link-btn">View designs</span>
+                </label>
+            </div>
+
+            <div class="subs">
+
+                <div class="sub sub-beds">
+                    <input type="radio" name="beds-filter" id="beds-f-all" class="ctl" checked>
+                    <input type="radio" name="beds-filter" id="beds-f-double" class="ctl">
+                    <input type="radio" name="beds-filter" id="beds-f-single" class="ctl">
+                    <input type="radio" name="beds-filter" id="beds-f-deck" class="ctl">
+                    <input type="radio" name="beds-sort" id="beds-s-az" class="ctl" checked>
+                    <input type="radio" name="beds-sort" id="beds-s-za" class="ctl">
+                    <input type="radio" name="beds-sort" id="beds-s-new" class="ctl">
+                    <input type="radio" name="beds-view" id="beds-v-none" class="ctl" checked>
+                    <input type="radio" name="beds-view" id="beds-v-1" class="ctl">
+                    <input type="radio" name="beds-view" id="beds-v-2" class="ctl">
+                    <input type="radio" name="beds-view" id="beds-v-3" class="ctl">
+                    <input type="radio" name="beds-view" id="beds-v-4" class="ctl">
+                    <input type="radio" name="beds-view" id="beds-v-5" class="ctl">
+                    <input type="radio" name="beds-view" id="beds-v-6" class="ctl">
+                    <input type="radio" name="beds-view" id="beds-v-7" class="ctl">
+                    <input type="radio" name="beds-view" id="beds-v-8" class="ctl">
+                    <header class="sub-head">
+                        <h2>Beds</h2>
+                        <label for="cat-none" class="sub-close">&larr;Back to catalog</label>
+                    </header>
+                    <div class="sub-body">
+                        <div class="shop-toolbar">
+                            <div class="filters">
+                                <label for="beds-f-all" class="filter-btn">All</label>
+                                <label for="beds-f-double" class="filter-btn">Double Size</label>
+                                <label for="beds-f-single" class="filter-btn">Single Size</label>
+                                <label for="beds-f-deck" class="filter-btn">Double Deck</label>
+                            </div>
+                            <div class="sort-group">
+                                <span>Sort by</span>
+                                <label for="beds-s-az" class="sort-btn">Name A to Z</label>
+                                <label for="beds-s-za" class="sort-btn">Name Z to A</label>
+                                <label for="beds-s-new" class="sort-btn">Newest</label>
+                            </div>
+                        </div>
+                        <div class="design-grid">
+                            <article class="design" data-tag="double" style="--az:3;--za:6;--new:1">
+                                <label for="beds-v-1" class="design-open">
+                                    <div class="design-img"><img src="assets/bed 1.jpg" alt="Double Size Bed 1"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Double Size</p>
+                                        <h3>Double Size Bed 1</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="double" style="--az:4;--za:5;--new:2">
+                                <label for="beds-v-2" class="design-open">
+                                    <div class="design-img"><img src="assets/bed 3.jpg" alt="Double Size Bed 2"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Double Size</p>
+                                        <h3>Double Size Bed 2</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="double" style="--az:5;--za:4;--new:3">
+                                <label for="beds-v-3" class="design-open">
+                                    <div class="design-img"><img src="assets/bed 5.jpg" alt="Double Size Bed 3"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Double Size</p>
+                                        <h3>Double Size Bed 3</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="single" style="--az:7;--za:2;--new:5">
+                                <label for="beds-v-5" class="design-open">
+                                    <div class="design-img"><img src="assets/bed 2.jpg" alt="Single Size Bed 1"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Single Size</p>
+                                        <h3>Single Size Bed 1</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="single" style="--az:8;--za:1;--new:6">
+                                <label for="beds-v-6" class="design-open">
+                                    <div class="design-img"><img src="assets/bed 4.jpg" alt="Single Size Bed 2"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Single Size</p>
+                                        <h3>Single Size Bed 2</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="deck" style="--az:1;--za:8;--new:7">
+                                <label for="beds-v-7" class="design-open">
+                                    <div class="design-img"><img src="assets/bed 8.jpg" alt="Double Deck Bed 1"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Double Deck</p>
+                                        <h3>Double Deck Bed 1</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="deck" style="--az:2;--za:7;--new:8">
+                                <label for="beds-v-8" class="design-open">
+                                    <div class="design-img"><img src="assets/bed 6.jpg" alt="Double Deck Bed 2"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Double Deck</p>
+                                        <h3>Double Deck Bed 2</h3>
+                                    </div>
+                                </label>
+                            </article>
+                        </div>
+                    </div>
+                    <div class="sub-viewer">
+                        <div class="viewer-item vi-1">
+                            <label for="beds-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="beds-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="beds-v-8" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/bed 1.jpg" alt="Double Size Bed 1">
+                                    <figcaption>
+                                        <p class="design-cat">Beds &middot; Double Size</p>
+                                        <h3>Double Size Bed 1</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="beds-v-2" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-2">
+                            <label for="beds-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="beds-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="beds-v-1" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/bed 3.jpg" alt="Double Size Bed 2">
+                                    <figcaption>
+                                        <p class="design-cat">Beds &middot; Double Size</p>
+                                        <h3>Double Size Bed 2</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="beds-v-3" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-3">
+                            <label for="beds-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="beds-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="beds-v-2" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/bed 5.jpg" alt="Double Size Bed 3">
+                                    <figcaption>
+                                        <p class="design-cat">Beds &middot; Double Size</p>
+                                        <h3>Double Size Bed 3</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="beds-v-5" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-5">
+                            <label for="beds-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="beds-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="beds-v-3" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/bed 2.jpg" alt="Single Size Bed 1">
+                                    <figcaption>
+                                        <p class="design-cat">Beds &middot; Single Size</p>
+                                        <h3>Single Size Bed 1</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="beds-v-6" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-6">
+                            <label for="beds-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="beds-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="beds-v-5" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/bed 4.jpg" alt="Single Size Bed 2">
+                                    <figcaption>
+                                        <p class="design-cat">Beds &middot; Single Size</p>
+                                        <h3>Single Size Bed 2</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="beds-v-7" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-7">
+                            <label for="beds-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="beds-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="beds-v-6" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/bed 8.jpg" alt="Double Deck Bed 1">
+                                    <figcaption>
+                                        <p class="design-cat">Beds &middot; Double Deck</p>
+                                        <h3>Double Deck Bed 1</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="beds-v-8" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-8">
+                            <label for="beds-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="beds-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="beds-v-7" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/bed 6.jpg" alt="Double Deck Bed 2">
+                                    <figcaption>
+                                        <p class="design-cat">Beds &middot; Double Deck</p>
+                                        <h3>Double Deck Bed 2</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="beds-v-1" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sub sub-dining">
+                    <input type="radio" name="dining-filter" id="dining-f-all" class="ctl" checked>
+                    <input type="radio" name="dining-filter" id="dining-f-four" class="ctl">
+                    <input type="radio" name="dining-filter" id="dining-f-six" class="ctl">
+                    <input type="radio" name="dining-filter" id="dining-f-table" class="ctl">
+                    <input type="radio" name="dining-sort" id="dining-s-az" class="ctl" checked>
+                    <input type="radio" name="dining-sort" id="dining-s-za" class="ctl">
+                    <input type="radio" name="dining-sort" id="dining-s-new" class="ctl">
+                    <input type="radio" name="dining-view" id="dining-v-none" class="ctl" checked>
+                    <input type="radio" name="dining-view" id="dining-v-1" class="ctl">
+                    <input type="radio" name="dining-view" id="dining-v-2" class="ctl">
+                    <input type="radio" name="dining-view" id="dining-v-3" class="ctl">
+                    <input type="radio" name="dining-view" id="dining-v-4" class="ctl">
+                    <input type="radio" name="dining-view" id="dining-v-5" class="ctl">
+                    <input type="radio" name="dining-view" id="dining-v-6" class="ctl">
+                    <input type="radio" name="dining-view" id="dining-v-7" class="ctl">
+                    <input type="radio" name="dining-view" id="dining-v-8" class="ctl">
+                    <header class="sub-head">
+                        <h2>Dining</h2>
+                        <label for="cat-none" class="sub-close">&larr; Back to catalog</label>
+                    </header>
+                    <div class="sub-body">
+                        <div class="shop-toolbar">
+                            <div class="filters">
+                                <label for="dining-f-all" class="filter-btn">All</label>
+                                <label for="dining-f-four" class="filter-btn">4-Seater</label>
+                                <label for="dining-f-six" class="filter-btn">6-Seater</label>
+                                <label for="dining-f-table" class="filter-btn">Table</label>
+                            </div>
+                            <div class="sort-group">
+                                <span>Sort by</span>
+                                <label for="dining-s-az" class="sort-btn">Name A to Z</label>
+                                <label for="dining-s-za" class="sort-btn">Name Z to A</label>
+                                <label for="dining-s-new" class="sort-btn">Newest</label>
+                            </div>
+                        </div>
+                        <div class="design-grid">
+                            <article class="design" data-tag="four" style="--az:1;--za:8;--new:1">
+                                <label for="dining-v-1" class="design-open">
+                                    <div class="design-img"><img src="assets/dining 1.jpg" alt="4-Seater Dining Set 1">
+                                    </div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">4-Seater</p>
+                                        <h3>4-Seater Dining Set 1</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="four" style="--az:2;--za:7;--new:2">
+                                <label for="dining-v-2" class="design-open">
+                                    <div class="design-img"><img src="assets/dining 2.jpg" alt="4-Seater Dining Set 2">
+                                    </div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">4-Seater</p>
+                                        <h3>4-Seater Dining Set 2</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="six" style="--az:3;--za:6;--new:3">
+                                <label for="dining-v-3" class="design-open">
+                                    <div class="design-img"><img src="assets/dining 3.jpg" alt="6-Seater Dining Set 1">
+                                    </div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">6-Seater</p>
+                                        <h3>6-Seater Dining Set 1</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="table" style="--az:4;--za:5;--new:4">
+                                <label for="dining-v-4" class="design-open">
+                                    <div class="design-img"><img src="assets/table 1.jpg" alt="Dining Table 1"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Table</p>
+                                        <h3>Study Table</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="table" style="--az:5;--za:4;--new:5">
+                                <label for="dining-v-5" class="design-open">
+                                    <div class="design-img"><img src="assets/table 2.jpg" alt="Dining Table 2"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Table</p>
+                                        <h3>Table 1</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="table" style="--az:6;--za:3;--new:6">
+                                <label for="dining-v-6" class="design-open">
+                                    <div class="design-img"><img src="assets/table 3.jpg" alt="Dining Table 3"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Table</p>
+                                        <h3>Table 2</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="table" style="--az:7;--za:2;--new:7">
+                                <label for="dining-v-7" class="design-open">
+                                    <div class="design-img"><img src="assets/table 4.jpg" alt="Dining Table 4"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Table</p>
+                                        <h3>Table 3</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="table" style="--az:8;--za:1;--new:8">
+                                <label for="dining-v-8" class="design-open">
+                                    <div class="design-img"><img src="assets/table 5.jpg" alt="Dining Table 5"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Table</p>
+                                        <h3>Table 4</h3>
+                                    </div>
+                                </label>
+                            </article>
+                        </div>
+                    </div>
+                    <div class="sub-viewer">
+                        <div class="viewer-item vi-1">
+                            <label for="dining-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="dining-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="dining-v-8" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/dining 1.jpg" alt="4-Seater Dining Set 1">
+                                    <figcaption>
+                                        <p class="design-cat">Dining &middot; 4-Seater</p>
+                                        <h3>4-Seater Dining Set 1</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="dining-v-2" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-2">
+                            <label for="dining-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="dining-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="dining-v-1" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/dining 2.jpg" alt="4-Seater Dining Set 2">
+                                    <figcaption>
+                                        <p class="design-cat">Dining &middot; 4-Seater</p>
+                                        <h3>4-Seater Dining Set 2</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="dining-v-3" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-3">
+                            <label for="dining-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="dining-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="dining-v-2" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/dining 3.jpg" alt="6-Seater Dining Set 1">
+                                    <figcaption>
+                                        <p class="design-cat">Dining &middot; 6-Seater</p>
+                                        <h3>6-Seater Dining Set 1</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="dining-v-4" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-4">
+                            <label for="dining-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="dining-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="dining-v-3" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/table 1.jpg" alt="Dining Table 1">
+                                    <figcaption>
+                                        <p class="design-cat">Dining &middot; Table</p>
+                                        <h3>Study Table</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="dining-v-5" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-5">
+                            <label for="dining-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="dining-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="dining-v-4" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/table 2.jpg" alt="Dining Table 2">
+                                    <figcaption>
+                                        <p class="design-cat">Dining &middot; Table</p>
+                                        <h3>Table 1</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="dining-v-6" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-6">
+                            <label for="dining-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="dining-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="dining-v-5" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/table 3.jpg" alt="Dining Table 3">
+                                    <figcaption>
+                                        <p class="design-cat">Dining &middot; Table</p>
+                                        <h3>Table 2</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="dining-v-7" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-7">
+                            <label for="dining-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="dining-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="dining-v-6" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/table 4.jpg" alt="Dining Table 4">
+                                    <figcaption>
+                                        <p class="design-cat">Dining &middot; Table</p>
+                                        <h3>Table 3</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="dining-v-8" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-8">
+                            <label for="dining-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="dining-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="dining-v-7" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/table 5.jpg" alt="Dining Table 5">
+                                    <figcaption>
+                                        <p class="design-cat">Dining &middot; Table</p>
+                                        <h3>Table 4</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="dining-v-1" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sub sub-seating">
+                    <input type="radio" name="seating-filter" id="seating-f-all" class="ctl" checked>
+                    <input type="radio" name="seating-filter" id="seating-f-normal" class="ctl">
+                    <input type="radio" name="seating-filter" id="seating-f-high" class="ctl">
+                    <input type="radio" name="seating-sort" id="seating-s-az" class="ctl" checked>
+                    <input type="radio" name="seating-sort" id="seating-s-za" class="ctl">
+                    <input type="radio" name="seating-sort" id="seating-s-new" class="ctl">
+                    <input type="radio" name="seating-view" id="seating-v-none" class="ctl" checked>
+                    <input type="radio" name="seating-view" id="seating-v-1" class="ctl">
+                    <input type="radio" name="seating-view" id="seating-v-2" class="ctl">
+                    <input type="radio" name="seating-view" id="seating-v-3" class="ctl">
+                    <header class="sub-head">
+                        <h2>Seating</h2>
+                        <label for="cat-none" class="sub-close">&larr; Back to catalog</label>
+                    </header>
+                    <div class="sub-body">
+                        <div class="shop-toolbar">
+                            <div class="filters">
+                                <label for="seating-f-all" class="filter-btn">All</label>
+                                <label for="seating-f-normal" class="filter-btn">Normal Chair</label>
+                                <label for="seating-f-high" class="filter-btn">High Chair</label>
+                            </div>
+                            <div class="sort-group">
+                                <span>Sort by</span>
+                                <label for="seating-s-az" class="sort-btn">Name A to Z</label>
+                                <label for="seating-s-za" class="sort-btn">Name Z to A</label>
+                                <label for="seating-s-new" class="sort-btn">Newest</label>
+                            </div>
+                        </div>
+                        <div class="design-grid">
+                            <article class="design" data-tag="normal" style="--az:2;--za:2;--new:1">
+                                <label for="seating-v-1" class="design-open">
+                                    <div class="design-img"><img src="assets/seat 1.jpg" alt="Normal Chair 1"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Normal Chair</p>
+                                        <h3>Chair</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="normal" style="--az:3;--za:1;--new:2">
+                                <label for="seating-v-2" class="design-open">
+                                    <div class="design-img"><img src="assets/seat 2.jpg" alt="Normal Chair 2"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Normal Chair</p>
+                                        <h3>Chair</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="high" style="--az:1;--za:3;--new:3">
+                                <label for="seating-v-3" class="design-open">
+                                    <div class="design-img"><img src="assets/seat 3.jpg" alt="High Chair 1"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">High Chair</p>
+                                        <h3>High Chair</h3>
+                                    </div>
+                                </label>
+                            </article>
+                        </div>
+                    </div>
+                    <div class="sub-viewer">
+                        <div class="viewer-item vi-1">
+                            <label for="seating-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="seating-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="seating-v-3" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/seat 1.jpg" alt="Normal Chair 1">
+                                    <figcaption>
+                                        <p class="design-cat">Seating &middot; Normal Chair</p>
+                                        <h3>Chair</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="seating-v-2" class="viewer-nav viewer-next"
+                                    aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-2">
+                            <label for="seating-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="seating-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="seating-v-1" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/seat 2.jpg" alt="Normal Chair 2">
+                                    <figcaption>
+                                        <p class="design-cat">Seating &middot; Normal Chair</p>
+                                        <h3>Chair</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="seating-v-3" class="viewer-nav viewer-next"
+                                    aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-3">
+                            <label for="seating-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="seating-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="seating-v-2" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/seat 3.jpg" alt="High Chair 1">
+                                    <figcaption>
+                                        <p class="design-cat">Seating &middot; High Chair</p>
+                                        <h3>High Chair</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="seating-v-1" class="viewer-nav viewer-next"
+                                    aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sub sub-sala">
+                    <input type="radio" name="sala-filter" id="sala-f-all" class="ctl" checked>
+                    <input type="radio" name="sala-filter" id="sala-f-set" class="ctl">
+                    <input type="radio" name="sala-sort" id="sala-s-az" class="ctl" checked>
+                    <input type="radio" name="sala-sort" id="sala-s-za" class="ctl">
+                    <input type="radio" name="sala-sort" id="sala-s-new" class="ctl">
+                    <input type="radio" name="sala-view" id="sala-v-none" class="ctl" checked>
+                    <input type="radio" name="sala-view" id="sala-v-1" class="ctl">
+                    <input type="radio" name="sala-view" id="sala-v-2" class="ctl">
+                    <header class="sub-head">
+                        <h2>Sala Set</h2>
+                        <label for="cat-none" class="sub-close">&larr; Back to catalog</label>
+                    </header>
+                    <div class="sub-body">
+                        <div class="shop-toolbar">
+                            <div class="filters">
+                                <label for="sala-f-all" class="filter-btn">All</label>
+                                <label for="sala-f-set" class="filter-btn">Sala Set</label>
+                            </div>
+                            <div class="sort-group">
+                                <span>Sort by</span>
+                                <label for="sala-s-az" class="sort-btn">Name A to Z</label>
+                                <label for="sala-s-za" class="sort-btn">Name Z to A</label>
+                                <label for="sala-s-new" class="sort-btn">Newest</label>
+                            </div>
+                        </div>
+                        <div class="design-grid">
+                            <article class="design" data-tag="set" style="--az:1;--za:2;--new:1">
+                                <label for="sala-v-1" class="design-open">
+                                    <div class="design-img"><img src="assets/sala 1.jpg" alt="Sala Set 1"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Sala Set</p>
+                                        <h3>Sala Set 1</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="set" style="--az:2;--za:1;--new:2">
+                                <label for="sala-v-2" class="design-open">
+                                    <div class="design-img"><img src="assets/sala 2.jpg" alt="Sala Set 2"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Sala Set</p>
+                                        <h3>Sala Set 2</h3>
+                                    </div>
+                                </label>
+                            </article>
+                        </div>
+                    </div>
+                    <div class="sub-viewer">
+                        <div class="viewer-item vi-1">
+                            <label for="sala-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="sala-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="sala-v-2" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/sala 1.jpg" alt="Sala Set 1">
+                                    <figcaption>
+                                        <p class="design-cat">Sala Set &middot; Sala Set</p>
+                                        <h3>Sala Set 1</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="sala-v-2" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-2">
+                            <label for="sala-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="sala-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="sala-v-1" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/sala 2.jpg" alt="Sala Set 2">
+                                    <figcaption>
+                                        <p class="design-cat">Sala Set &middot; Sala Set</p>
+                                        <h3>Sala Set 2</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="sala-v-1" class="viewer-nav viewer-next" aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sub sub-storage">
+                    <input type="radio" name="storage-filter" id="storage-f-all" class="ctl" checked>
+                    <input type="radio" name="storage-filter" id="storage-f-closet" class="ctl">
+                    <input type="radio" name="storage-filter" id="storage-f-hanging" class="ctl">
+                    <input type="radio" name="storage-filter" id="storage-f-china" class="ctl">
+                    <input type="radio" name="storage-sort" id="storage-s-az" class="ctl" checked>
+                    <input type="radio" name="storage-sort" id="storage-s-za" class="ctl">
+                    <input type="radio" name="storage-sort" id="storage-s-new" class="ctl">
+                    <input type="radio" name="storage-view" id="storage-v-none" class="ctl" checked>
+                    <input type="radio" name="storage-view" id="storage-v-1" class="ctl">
+                    <input type="radio" name="storage-view" id="storage-v-2" class="ctl">
+                    <input type="radio" name="storage-view" id="storage-v-3" class="ctl">
+                    <input type="radio" name="storage-view" id="storage-v-4" class="ctl">
+                    <input type="radio" name="storage-view" id="storage-v-5" class="ctl">
+                    <input type="radio" name="storage-view" id="storage-v-6" class="ctl">
+                    <input type="radio" name="storage-view" id="storage-v-7" class="ctl">
+                    <input type="radio" name="storage-view" id="storage-v-8" class="ctl">
+                    <input type="radio" name="storage-view" id="storage-v-9" class="ctl">
+                    <input type="radio" name="storage-view" id="storage-v-10" class="ctl">
+                    <header class="sub-head">
+                        <h2>Cabinet</h2>
+                        <label for="cat-none" class="sub-close">&larr; Back to catalog</label>
+                    </header>
+                    <div class="sub-body">
+                        <div class="shop-toolbar">
+                            <div class="filters">
+                                <label for="storage-f-all" class="filter-btn">All</label>
+                                <label for="storage-f-closet" class="filter-btn">Closet</label>
+                                <label for="storage-f-hanging" class="filter-btn">Hanging Cabinet</label>
+                                <label for="storage-f-china" class="filter-btn">China Ware</label>
+                            </div>
+                            <div class="sort-group">
+                                <span>Sort by</span>
+                                <label for="storage-s-az" class="sort-btn">Name A to Z</label>
+                                <label for="storage-s-za" class="sort-btn">Name Z to A</label>
+                                <label for="storage-s-new" class="sort-btn">Newest</label>
+                            </div>
+                        </div>
+                        <div class="design-grid">
+                            <article class="design" data-tag="closet" style="--az:2;--za:9;--new:1">
+                                <label for="storage-v-1" class="design-open">
+                                    <div class="design-img"><img src="assets/cabinet 1.jpg" alt="Closet 1"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Closet</p>
+                                        <h3>Closet 1</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="closet" style="--az:3;--za:8;--new:2">
+                                <label for="storage-v-2" class="design-open">
+                                    <div class="design-img"><img src="assets/cabinet 2.jpg" alt="Closet 2"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Closet</p>
+                                        <h3>Closet 2</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="closet" style="--az:4;--za:7;--new:3">
+                                <label for="storage-v-3" class="design-open">
+                                    <div class="design-img"><img src="assets/cabinet 3.jpg" alt="Closet 3"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Closet</p>
+                                        <h3>Closet 3</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="closet" style="--az:5;--za:6;--new:4">
+                                <label for="storage-v-4" class="design-open">
+                                    <div class="design-img"><img src="assets/cabinet 8.jpg" alt="Closet 4"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Closet</p>
+                                        <h3>Closet 4</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="closet" style="--az:6;--za:5;--new:5">
+                                <label for="storage-v-5" class="design-open">
+                                    <div class="design-img"><img src="assets/cabinet 9.jpg" alt="Closet 5"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Closet</p>
+                                        <h3>Closet 5</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="closet" style="--az:7;--za:4;--new:6">
+                                <label for="storage-v-6" class="design-open">
+                                    <div class="design-img"><img src="assets/cabinet 10.jpg" alt="Closet 6"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Closet</p>
+                                        <h3>Closet 6</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="closet" style="--az:8;--za:3;--new:7">
+                                <label for="storage-v-7" class="design-open">
+                                    <div class="design-img"><img src="assets/cabinet 11.jpg" alt="Closet 7"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Closet</p>
+                                        <h3>Closet 7</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="closet" style="--az:9;--za:2;--new:8">
+                                <label for="storage-v-8" class="design-open">
+                                    <div class="design-img"><img src="assets/cabinet 7.jpg" alt="Closet 8"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Closet</p>
+                                        <h3>Closet 8</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="hanging" style="--az:10;--za:1;--new:9">
+                                <label for="storage-v-9" class="design-open">
+                                    <div class="design-img"><img src="assets/cabinet 4.jpg" alt="Hanging Cabinet 1">
+                                    </div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">Hanging Cabinet</p>
+                                        <h3>Hanging Cabinet</h3>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="design" data-tag="china" style="--az:1;--za:10;--new:10">
+                                <label for="storage-v-10" class="design-open">
+                                    <div class="design-img"><img src="assets/cabinet 6.jpg" alt="China Ware 1"></div>
+                                    <div class="design-meta">
+                                        <p class="design-cat">China Ware</p>
+                                        <h3>China Ware</h3>
+                                    </div>
+                                </label>
+                            </article>
+                        </div>
+                    </div>
+                    <div class="sub-viewer">
+                        <div class="viewer-item vi-1">
+                            <label for="storage-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="storage-v-10" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/cabinet 1.jpg" alt="Closet 1">
+                                    <figcaption>
+                                        <p class="design-cat">Cabinet &middot; Closet</p>
+                                        <h3>Closet 1</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="storage-v-2" class="viewer-nav viewer-next"
+                                    aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-2">
+                            <label for="storage-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="storage-v-1" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/cabinet 2.jpg" alt="Closet 2">
+                                    <figcaption>
+                                        <p class="design-cat">Cabinet &middot; Closet</p>
+                                        <h3>Closet 2</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="storage-v-3" class="viewer-nav viewer-next"
+                                    aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-3">
+                            <label for="storage-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="storage-v-2" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/cabinet 3.jpg" alt="Closet 3">
+                                    <figcaption>
+                                        <p class="design-cat">Cabinet &middot; Closet</p>
+                                        <h3>Closet 3</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="storage-v-4" class="viewer-nav viewer-next"
+                                    aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-4">
+                            <label for="storage-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="storage-v-3" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/cabinet 8.jpg" alt="Closet 4">
+                                    <figcaption>
+                                        <p class="design-cat">Cabinet &middot; Closet</p>
+                                        <h3>Closet 4</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="storage-v-5" class="viewer-nav viewer-next"
+                                    aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-5">
+                            <label for="storage-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="storage-v-4" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/cabinet 9.jpg" alt="Closet 5">
+                                    <figcaption>
+                                        <p class="design-cat">Cabinet &middot; Closet</p>
+                                        <h3>Closet 5</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="storage-v-6" class="viewer-nav viewer-next"
+                                    aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-6">
+                            <label for="storage-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="storage-v-5" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/cabinet 10.jpg" alt="Closet 6">
+                                    <figcaption>
+                                        <p class="design-cat">Cabinet &middot; Closet</p>
+                                        <h3>Closet 6</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="storage-v-7" class="viewer-nav viewer-next"
+                                    aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-7">
+                            <label for="storage-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="storage-v-6" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/cabinet 11.jpg" alt="Closet 7">
+                                    <figcaption>
+                                        <p class="design-cat">Cabinet &middot; Closet</p>
+                                        <h3>Closet 7</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="storage-v-8" class="viewer-nav viewer-next"
+                                    aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-8">
+                            <label for="storage-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="storage-v-7" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/cabinet 7.jpg" alt="Closet 8">
+                                    <figcaption>
+                                        <p class="design-cat">Cabinet &middot; Closet</p>
+                                        <h3>Closet 8</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="storage-v-9" class="viewer-nav viewer-next"
+                                    aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-9">
+                            <label for="storage-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="storage-v-8" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/cabinet 4.jpg" alt="Hanging Cabinet 1">
+                                    <figcaption>
+                                        <p class="design-cat">Cabinet &middot; Hanging Cabinet</p>
+                                        <h3>Hanging Cabinet</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="storage-v-10" class="viewer-nav viewer-next"
+                                    aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                        <div class="viewer-item vi-10">
+                            <label for="storage-v-none" class="viewer-backdrop"></label>
+                            <div class="viewer-box">
+                                <label for="storage-v-none" class="viewer-close" aria-label="Close">&times;</label>
+                                <label for="storage-v-9" class="viewer-nav viewer-prev"
+                                    aria-label="Previous">&#8249;</label>
+                                <figure class="viewer-figure">
+                                    <img src="assets/cabinet 6.jpg" alt="China Ware 1">
+                                    <figcaption>
+                                        <p class="design-cat">Cabinet &middot; China Ware</p>
+                                        <h3>China Ware</h3>
+                                        <a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                            rel="noopener noreferrer" class="viewer-inquire">Inquire about this
+                                            piece</a>
+                                    </figcaption>
+                                </figure>
+                                <label for="storage-v-1" class="viewer-nav viewer-next"
+                                    aria-label="Next">&#8250;</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="visit" id="visit">
+            <div class="visit-info">
+                <span class="visit-eyebrow">Showroom &amp; Workshop</span>
+                <h2>Visit our shop</h2>
+                <p class="visit-lead">Stop by to inspect our wood finishes, discuss custom dimensions, or browse pieces
+                    in progress.</p>
+
+                <dl class="visit-ledger">
+                    <div>
+                        <dt>Location</dt>
+                        <dd>Barangay 7, Purok 4, Sayre Highway<br>Malaybalay City, Bukidnon</dd>
+                    </div>
+                    <div>
+                        <dt>Workshop Hours</dt>
+                        <dd>Monday &ndash; Saturday, 8:00 AM &ndash; 5:00 PM<br>Walk-ins &amp; consultations welcome
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Direct Inquiry</dt>
+                        <dd><a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                                rel="noopener noreferrer">Facebook: E. Palado Furniture Shop</a></dd>
+                    </div>
+                </dl>
+
+                <div class="visit-actions">
+                    <a href="https://maps.google.com/?q=E.+Palado+Furniture+Shop,+Malaybalay,+Bukidnon" target="_blank"
+                        rel="noopener noreferrer" class="link-btn">Get directions</a>
+                </div>
+            </div>
+
+            <div class="visit-media">
+                <figure class="visit-photo">
+                    <img src="assets/shop image.jpg" alt="E. Palado Furniture Shop">
+                </figure>
+                <div class="visit-map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d246.8479729228967!2d125.13022510682808!3d8.145427178124445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32ffaa21a7d3d0c5%3A0xdc42033061edbcb2!2sE.%20Palado%20Furniture%20Shop!5e0!3m2!1sen!2sph!4v1795718204487!5m2!1sen!2sph"
+                        title="Map location of E. Palado Furniture Shop" allowfullscreen="" loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <h4>E. Palado Furniture Shop</h4>
+                <p>Handcrafted wooden beds, dining tables, chairs, sala sets, and custom cabinetry built in Malaybalay
+                    City, Bukidnon.</p>
+            </div>
+            <div>
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#collection">Furniture</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#catalogs">Catalogs</a></li>
+                    <li><a href="#visit">Visit</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact &amp; Location</h4>
+                <p>Barangay 7, Purok 4, Sayre Highway<br>Malaybalay City, Bukidnon</p>
+                <p><a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank"
+                        rel="noopener noreferrer">Facebook Page</a></p>
+            </div>
         </div>
-        <div>
-            <h4>Contact &amp; Location</h4>
-            <p>Barangay 7, Purok 4, Sayre Highway<br>Malaybalay City, Bukidnon</p>
-            <p><a href="https://www.facebook.com/profile.php?id=61579677205580" target="_blank" rel="noopener noreferrer">Facebook Page</a></p>
-        </div>
-    </div>
-</footer>
+    </footer>
 
 </body>
+
 </html>
